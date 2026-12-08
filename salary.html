@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3% 실수령액 계산기 — 프리랜서·알바 세금·4대보험 비교 | 툴모아</title>
+<meta name="description" content="시급·일급·월급·연봉을 넣으면 프리랜서 3.3% 원천징수 후 실수령액과 4대보험 가입 시 공제액을 나란히 비교합니다. 2026년 4대보험 요율(국민연금 4.75%, 건강보험 3.595%)과 소득세 추정을 반영한 무료 계산기.">
+<meta name="keywords" content="3.3% 계산기, 프리랜서 실수령액, 3.3% 실수령액, 알바 실수령액, 4대보험 계산기, 원천징수 3.3, 시급 월급 환산, 연봉 월급 환산, 프리랜서 세금, 사업소득 원천징수">
+<meta name="author" content="툴모아">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://mochitokki.github.io/salary.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="툴모아">
+<meta property="og:title" content="3.3% 실수령액 계산기 — 프리랜서·알바 세금·4대보험 비교 | 툴모아">
+<meta property="og:description" content="시급·일급·월급·연봉을 넣으면 3.3% 공제 실수령액과 4대보험 공제액을 한눈에 비교. 2026년 요율 반영.">
+<meta property="og:url" content="https://mochitokki.github.io/salary.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3.3% 실수령액 계산기 | 툴모아">
+<meta name="twitter:description" content="프리랜서 3.3%와 4대보험 공제 후 실수령액을 나란히 비교하는 무료 계산기.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "3.3% 실수령액 계산기",
+      "url": "https://mochitokki.github.io/salary.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "description": "시급·일급·월급·연봉을 월 소득으로 환산해 프리랜서 3.3% 원천징수 후 실수령액과 4대보험 가입 시 공제액을 비교하는 무료 계산기입니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "3.3%와 4대보험, 어느 쪽이 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "당장 통장에 들어오는 금액은 대개 3.3%가 많습니다. 4대보험은 보험료만 급여의 약 9.7%이고 소득세까지 붙기 때문입니다. 다만 4대보험에는 국민연금 가입 기간, 건강보험 혜택, 실업급여 수급 자격이 함께 따라오고, 3.3%는 5월 종합소득세 신고에서 추가 납부가 생길 수 있습니다. 현금과 사회보장을 함께 놓고 판단하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "알바인데 3.3%로 떼면 맞나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근로계약을 맺고 사용자의 지휘·감독을 받으며 일했다면 근로자로 보아 4대보험과 근로소득세가 적용되는 것이 원칙입니다. 실제로는 사업소득으로 신고해 3.3%만 떼는 경우가 있지만, 그 경우 국민연금·건강보험 가입 기간이 쌓이지 않고 실업급여도 받기 어렵습니다. 계약 형태와 실제 근무 형태가 다르면 노무 상담을 받아 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3.3%를 떼면 세금을 다 낸 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 3.3%는 미리 떼어 두는 원천징수입니다. 다음 해 5월 종합소득세 신고에서 1년 소득과 경비를 합산해 세금을 다시 계산하고, 많이 냈으면 환급, 적게 냈으면 추가 납부합니다. 소득이 적어 세금이 없으면 원천징수한 3.3%를 대부분 돌려받습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월급이 낮으면 4대보험 공제가 계산보다 큰가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국민연금은 기준소득월액 하한 41만 원이 적용되어 월급이 41만 원보다 적어도 41만 원의 4.75%인 19,475원이 공제될 수 있습니다. 건강보험도 보험료 하한이 있습니다. 이 계산기는 국민연금 하한을 반영하지만 건강보험 하한과 사업장별 정산은 반영하지 않으므로, 급여명세서와 차이가 날 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 급여가 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 계산은 브라우저에서만 하고 입력값을 서버로 보내거나 저장하지 않습니다. 새로고침하면 모두 사라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3.3%는 어떤 세금인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사업소득에 대한 원천징수로 소득세 3%와 그 10%인 지방소득세 0.3%를 합한 비율입니다. 프리랜서·도급 계약처럼 근로계약이 아닌 경우 지급하는 쪽이 떼고 지급하며, 다음 해 5월 종합소득세 신고에서 실제 소득에 맞춰 정산됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "시급을 월급으로 바꿀 때 주휴수당은 어떻게 반영되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시급 기준을 고르면 하루 근무시간과 주 근무일수를 입력하게 되고, 1개월 평균 4.345주를 곱해 월 소득을 구합니다. 주 15시간 이상이면서 주휴수당을 받는 조건이면 '주휴수당 포함'을 체크하세요. 주휴시간 (주 근무시간÷40)×8시간이 월 소득에 더해집니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f5f7fb;--card:#ffffff;--card-2:#fbfcfe;--text:#151922;--muted:#5b6472;
+  --line:#e5e9f1;--brand:#2f6fed;--brand-2:#1e57cc;--brand-soft:#eaf1ff;
+  --ok:#0f7a45;--ok-soft:#e9f7ef;--warn:#a3520a;--warn-soft:#fff6e9;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(16,24,40,.06);
+  --radius:18px;--accent-a:#2f6fed;--accent-b:#5b48e6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1117;--card:#161b23;--card-2:#1b212b;--text:#e9edf4;--muted:#9aa5b4;
+    --line:#252d3a;--brand:#7aa2ff;--brand-2:#a8c0ff;--brand-soft:#1b2740;
+    --ok:#6ede9f;--ok-soft:#12261b;--warn:#f2b46b;--warn-soft:#2a2013;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans","Helvetica Neue",Arial,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--text);padding:10px 14px;border-radius:0 0 10px 0;z-index:99}
+.skip:focus{left:0}
+
+.site-head{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line)}
+.head-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:inline-flex;align-items:center;gap:9px;color:var(--text);font-weight:800;letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#2f6fed,#7b3ff2);color:#fff}
+.logo svg{width:18px;height:18px}
+.brand-name{font-size:17px}
+.head-note{font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:999px}
+
+.hero{padding:34px 0 18px}
+.hero h1{font-size:clamp(22px,3.6vw,31px);line-height:1.32;letter-spacing:-.03em;margin:0 0 12px;font-weight:850}
+.hero .lead{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:16px 0 0}
+.chips li{font-size:12.5px;font-weight:600;color:var(--brand-2);background:var(--brand-soft);padding:5px 11px;border-radius:999px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:8px}
+.panel-head h2{font-size:19px;margin:0 0 6px;letter-spacing:-.02em}
+.panel-head p{margin:0 0 16px;color:var(--muted);font-size:14px}
+
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:6px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.input-wrap{position:relative}
+.input-wrap input,.input-wrap select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);color:var(--text);font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
+.input-wrap input:focus,.input-wrap select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.input-wrap .unit{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);pointer-events:none}
+.input-wrap.has-unit input{padding-right:38px}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.radios{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.radio{position:relative;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--muted);border:1px solid var(--line);background:var(--card-2);padding:9px 14px;border-radius:11px;cursor:pointer;transition:.15s}
+.radio input{position:absolute;opacity:0;pointer-events:none}
+.radio:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand-2)}
+.radio:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+.check input{width:18px;height:18px;accent-color:var(--brand);margin:0}
+.switches{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0 6px}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 16px}
+@media (max-width:660px){.cmp{grid-template-columns:1fr}}
+.net{display:flex;flex-direction:column;gap:3px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));color:#fff;box-shadow:0 10px 26px rgba(47,111,237,.25)}
+.net.green{background:linear-gradient(135deg,#0f7a45,#16924f);box-shadow:0 10px 26px rgba(15,122,69,.25)}
+.net-label{font-size:13px;font-weight:700;opacity:.92}
+.net strong{font-size:clamp(23px,4.4vw,31px);font-weight:850;letter-spacing:-.03em;line-height:1.25}
+.net-sub{font-size:12.5px;opacity:.9}
+.net-tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.03em;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:999px;margin-bottom:2px}
+
+.rows{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;font-size:14px;border-bottom:1px solid var(--line);background:var(--card-2)}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted)}
+.row b{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;white-space:nowrap}
+.row.divider{background:color-mix(in srgb,var(--brand-soft) 60%,var(--card-2))}
+.row.good b{color:var(--ok)}
+.deduct-list{list-style:none;margin:12px 0 0;padding:0;font-size:13.5px;color:var(--muted)}
+.deduct-list li{display:flex;justify-content:space-between;padding:3px 2px;gap:10px}
+.deduct-list li b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:14px;padding:10px 18px;border-radius:11px;border:1px solid transparent;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));color:#fff;cursor:pointer;transition:.16s;box-shadow:0 6px 14px rgba(47,111,237,.22)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{color:var(--text);border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.btn.small{padding:7px 12px;font-size:13px;border-radius:9px}
+
+.warn{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:var(--warn-soft);color:var(--warn);font-size:13.5px;margin:14px 0 0;border:1px solid color-mix(in srgb,var(--warn) 25%,transparent)}
+.warn:empty{display:none}
+.warn[hidden]{display:none}
+[hidden]{display:none!important}
+
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 24px;margin:26px 0 8px}
+.doc h2{font-size:19px;letter-spacing:-.02em;margin:30px 0 10px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:16px;margin:22px 0 8px}
+.doc p{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.doc ol,.doc ul{color:var(--muted);font-size:14.5px;padding-left:20px;margin:0 0 12px}
+.doc li{margin:5px 0}
+.doc strong{color:var(--text)}
+.doc code{background:var(--brand-soft);color:var(--brand-2);padding:1px 6px;border-radius:6px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formula{background:var(--card-2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--text);margin:0 0 12px;font-variant-numeric:tabular-nums}
+.faq{border:1px solid var(--line);border-radius:13px;background:var(--card-2);margin:8px 0;overflow:hidden}
+.faq summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-weight:800;font-size:18px;line-height:1}
+.faq[open] summary::after{content:"−"}
+.faq .a{padding:0 16px 14px;color:var(--muted);font-size:14px}
+.faq .a p:last-child{margin-bottom:0}
+
+.site-foot{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;color:var(--muted);font-size:13px}
+.site-foot .foot-inner{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
+.site-foot nav{display:flex;gap:14px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#111827;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.24s;z-index:80;max-width:calc(100% - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){
+  .panel{padding:18px 16px}
+  .doc{padding:22px 18px}
+  .hero{padding:26px 0 12px}
+  .btn{padding:10px 15px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <rect x="4" y="3" width="16" height="18" rx="3.2"></rect>
+          <path d="M8 8.2h8M8 12.2h2M12.4 12.2h2M16.8 12.2h.01M8 16.2h2M12.4 16.2h2M16.8 16.2h.01"></path>
+        </svg>
+      </span>
+      <span class="brand-name">툴모아</span>
+    </a>
+    <span class="head-note">무료 · 회원가입 없음</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <h1>3.3% 실수령액 계산기</h1>
+      <p class="lead">시급·일급·월급·연봉 중 아무거나 넣으면 월 소득으로 환산해, 프리랜서 3.3% 원천징수 후 받는 금액과 4대보험 가입 시 공제 후 금액을 나란히 보여 줍니다. 2026년 요율 기준, 설치도 회원가입도 없이 무료입니다.</p>
+      <ul class="chips">
+        <li>2026년 4대보험 요율</li>
+        <li>시급·연봉 자동 환산</li>
+        <li>서버 전송 없음</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="calc-title">
+      <div class="panel-head">
+        <h2 id="calc-title">급여를 입력하세요</h2>
+        <p>금액은 세전 기준입니다. 항목을 바꾸면 결과가 바로 다시 계산됩니다.</p>
+      </div>
+
+      <div class="field">
+        <label id="basis-label">급여 기준</label>
+        <div class="radios" role="radiogroup" aria-labelledby="basis-label">
+          <label class="radio"><input type="radio" name="basis" value="hourly"> 시급</label>
+          <label class="radio"><input type="radio" name="basis" value="daily"> 일급</label>
+          <label class="radio"><input type="radio" name="basis" value="monthly" checked> 월급</label>
+          <label class="radio"><input type="radio" name="basis" value="yearly"> 연봉</label>
+        </div>
+      </div>
+
+      <div class="form">
+        <div class="field">
+          <label for="in-amount" id="amount-label">월급 (세전)</label>
+          <div class="input-wrap has-unit">
+            <input id="in-amount" type="text" inputmode="numeric" autocomplete="off" value="3,000,000">
+            <span class="unit">원</span>
+          </div>
+          <p class="hint" id="amount-hint">세전 월 급여를 넣으세요.</p>
+        </div>
+        <div class="field" id="field-hours" hidden>
+          <label for="in-hours">하루 근무시간</label>
+          <div class="input-wrap has-unit">
+            <input id="in-hours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8">
+            <span class="unit">시간</span>
+          </div>
+        </div>
+        <div class="field" id="field-days" hidden>
+          <label for="in-days">주 근무일수</label>
+          <div class="input-wrap has-unit">
+            <input id="in-days" type="number" inputmode="decimal" min="0" max="7" step="0.5" value="5">
+            <span class="unit">일</span>
+          </div>
+        </div>
+        <div class="field" id="field-monthdays" hidden>
+          <label for="in-monthdays">월 근무일수</label>
+          <div class="input-wrap has-unit">
+            <input id="in-monthdays" type="number" inputmode="decimal" min="0" max="31" step="1" value="22">
+            <span class="unit">일</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="in-dependents">부양가족 수 (본인 포함)</label>
+          <div class="input-wrap has-unit">
+            <input id="in-dependents" type="number" inputmode="numeric" min="1" max="10" step="1" value="1">
+            <span class="unit">명</span>
+          </div>
+          <p class="hint">소득세 추정에만 쓰입니다.</p>
+        </div>
+      </div>
+
+      <div class="switches" id="holiday-switch" hidden>
+        <label class="check"><input type="checkbox" id="chk-holiday"> 주휴수당 포함 (주 15시간 이상)</label>
+      </div>
+
+      <div id="pay-warn" class="warn" aria-live="polite" hidden></div>
+
+      <div class="cmp">
+        <div class="net">
+          <span class="net-tag">프리랜서 · 사업소득</span>
+          <span class="net-label" id="label-free">3.3% 공제 후 월 실수령</span>
+          <strong id="net-free">0원</strong>
+          <span class="net-sub" id="sub-free">세전 0원 · 공제 0원</span>
+        </div>
+        <div class="net green">
+          <span class="net-tag">근로자 · 4대보험</span>
+          <span class="net-label" id="label-ins">4대보험 + 소득세 추정 후</span>
+          <strong id="net-ins">0원</strong>
+          <span class="net-sub" id="sub-ins">세전 0원 · 공제 0원</span>
+        </div>
+      </div>
+
+      <div class="rows">
+        <div class="row divider"><span>월 세전 급여</span><b id="r-gross">0원</b></div>
+        <div class="row"><span>연 세전 급여</span><b id="r-annual">0원</b></div>
+        <div class="row" id="r-hours-row" hidden><span>월 환산 근로시간</span><b id="r-hours">0시간</b></div>
+        <div class="row"><span>3.3% 원천징수 공제</span><b id="r-free-deduct">0원</b></div>
+        <div class="row"><span>3.3% 기준 연 실수령</span><b id="r-free-year">0원</b></div>
+        <div class="row"><span>4대보험료 (근로자 부담)</span><b id="r-ins-deduct">0원</b></div>
+        <div class="row"><span>소득세 (추정)</span><b id="r-tax">0원</b></div>
+        <div class="row"><span>4대보험 기준 연 실수령</span><b id="r-ins-year">0원</b></div>
+        <div class="row good"><span>월 실수령 차액 (3.3% − 4대보험)</span><b id="r-diff">0원</b></div>
+      </div>
+
+      <h3 style="font-size:15px;margin:18px 0 6px">4대보험 공제 내역</h3>
+      <ul class="deduct-list" id="ins-list"></ul>
+
+      <div class="actions">
+        <p class="hint" style="margin:0">소득세는 연말정산을 가정한 추정치이며, 실제와 다를 수 있습니다.</p>
+        <div class="btns">
+          <button class="btn" id="btn-copy" type="button">결과 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc">
+      <h2>사용법</h2>
+      <ol>
+        <li><strong>급여 기준</strong>에서 시급·일급·월급·연봉 중 받는 형태를 고릅니다.</li>
+        <li>금액을 입력합니다. 시급이면 하루 근무시간과 주 근무일수를, 일급이면 월 근무일수를 함께 넣으세요.</li>
+        <li>주 15시간 이상 일하고 주휴수당을 받는다면 <strong>주휴수당 포함</strong>을 체크합니다.</li>
+        <li>왼쪽 카드가 3.3% 원천징수 기준, 오른쪽 카드가 4대보험 가입 기준 실수령액입니다. 아래 표에서 공제 내역과 차액을 확인하고 <strong>결과 복사</strong>로 저장하세요.</li>
+      </ol>
+
+      <h2>계산 기준</h2>
+      <p class="formula">3.3% 공제액 = 월 세전 급여 × 3.3% &nbsp;·&nbsp; 실수령 = 월 세전 − 공제액</p>
+      <p>3.3%는 사업소득 원천징수로 <strong>소득세 3% + 지방소득세 0.3%</strong>입니다. 지방소득세는 소득세액의 10%이므로 실제로는 3.3%가 됩니다. 프리랜서·도급·강사·작가 계약처럼 근로계약이 아닐 때 적용되고, 다음 해 5월 종합소득세 신고에서 소득·경비에 따라 정산됩니다.</p>
+      <p class="formula">4대보험료 = 국민연금 4.75% + 건강보험 3.595% + 장기요양(건강보험료의 13.14%) + 고용보험 0.9%</p>
+      <p>2026년 근로자 부담 요율입니다. 국민연금은 급여가 아니라 기준소득월액(2026년 7월~2027년 6월 <strong>41만~659만 원</strong>)에 곱하고, 건강보험료와 고용보험료는 원 단위에서 절사합니다. 장기요양보험료는 급여가 아니라 이미 계산된 건강보험료의 13.14%입니다. 산재보험은 전액 사업주 부담이라 급여에서 빠지지 않습니다.</p>
+      <p class="formula">월 환산 = 시급 × (주 근무시간 + 주휴시간) × 4.345 &nbsp;·&nbsp; 연봉 ÷ 12</p>
+      <p>1개월 평균 주 수는 365÷7÷12 = 4.345주입니다. 주 40시간 근무에 주휴 8시간을 더하면 48×4.345 ≒ 209시간이 되어 2026년 최저임금 월 환산액 2,156,880원과 같아집니다. 주휴시간은 (주 근무시간÷40)×8이며, 주 40시간 이상이면 8시간입니다.</p>
+      <p><strong>소득세 추정</strong>은 연봉으로 환산해 근로소득공제, 기본공제(1인 150만 원×부양가족 수), 국민연금 보험료 공제, 간이세액표가 반영하는 특별소득공제 상당액(총급여 3,000만 원 이하 310만 원+4%, 초과분 5% 등), 기본세율, 근로소득세액공제를 차례로 적용하고 지방소득세 10%를 더한 뒤 12로 나눈 값입니다. 2026년 근로소득 간이세액표와 비교하면 월 200만~600만 원 구간에서 대략 0~20% 차이가 나고, 소득이 낮을수록 오차가 커집니다. 실제 원천징수는 비과세 식대·차량수당, 자녀 공제, 원천징수 비율(80·100·120%)에 따라 달라지므로 참고용으로만 보세요.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>3.3%와 4대보험, 어느 쪽이 유리한가요?</summary>
+        <div class="a"><p>당장 통장에 들어오는 금액은 대개 3.3%가 많습니다. 4대보험은 보험료만 급여의 약 9.7%이고 소득세까지 붙기 때문입니다. 다만 4대보험에는 국민연금 가입 기간, 건강보험 혜택, 실업급여 수급 자격이 함께 따라오고, 3.3%는 5월 종합소득세 신고에서 추가 납부가 생길 수 있습니다. 현금과 사회보장을 함께 놓고 판단하세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>알바인데 3.3%로 떼면 맞나요?</summary>
+        <div class="a"><p>근로계약을 맺고 사용자의 지휘·감독을 받으며 일했다면 근로자로 보아 4대보험과 근로소득세가 적용되는 것이 원칙입니다. 실제로는 사업소득으로 신고해 3.3%만 떼는 경우가 있지만, 그 경우 국민연금·건강보험 가입 기간이 쌓이지 않고 실업급여도 받기 어렵습니다. 계약 형태와 실제 근무 형태가 다르면 노무 상담을 받아 보세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>3.3%를 떼면 세금을 다 낸 건가요?</summary>
+        <div class="a"><p>아니요. 3.3%는 미리 떼어 두는 원천징수입니다. 다음 해 5월 종합소득세 신고에서 1년 소득과 경비를 합산해 세금을 다시 계산하고, 많이 냈으면 환급, 적게 냈으면 추가 납부합니다. 소득이 적어 세금이 없으면 원천징수한 3.3%를 대부분 돌려받습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>월급이 낮으면 4대보험 공제가 계산보다 큰가요?</summary>
+        <div class="a"><p>국민연금은 기준소득월액 하한 41만 원이 적용되어 월급이 41만 원보다 적어도 41만 원의 4.75%인 19,475원이 공제될 수 있습니다. 건강보험도 보험료 하한이 있습니다. 이 계산기는 국민연금 하한을 반영하지만 건강보험 하한과 사업장별 정산은 반영하지 않으므로, 급여명세서와 차이가 날 수 있습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>입력한 급여가 저장되나요?</summary>
+        <div class="a"><p>아니요. 계산은 브라우저에서만 하고 입력값을 서버로 보내거나 저장하지 않습니다. 새로고침하면 모두 사라집니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>3.3%는 어떤 세금인가요?</summary>
+        <div class="a"><p>사업소득에 대한 원천징수로 소득세 3%와 그 10%인 지방소득세 0.3%를 합한 비율입니다. 프리랜서·도급 계약처럼 근로계약이 아닌 경우 지급하는 쪽이 떼고 지급하며, 다음 해 5월 종합소득세 신고에서 실제 소득에 맞춰 정산됩니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>시급을 월급으로 바꿀 때 주휴수당은 어떻게 반영되나요?</summary>
+        <div class="a"><p>시급 기준을 고르면 하루 근무시간과 주 근무일수를 입력하게 되고, 1개월 평균 4.345주를 곱해 월 소득을 구합니다. 주 15시간 이상이면서 주휴수당을 받는 조건이면 '주휴수당 포함'을 체크하세요. 주휴시간 (주 근무시간÷40)×8시간이 월 소득에 더해집니다.</p></div>
+      </details>
+
+      <h2>개인정보 처리 안내</h2>
+      <p>이 페이지의 모든 계산은 사용자의 브라우저 안에서만 실행됩니다. 입력한 급여·근무 조건은 서버로 전송되거나 저장되지 않으며 회원가입도 필요하지 않습니다. 광고가 게재될 경우 Google과 그 파트너가 쿠키를 사용할 수 있습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</p>
+      <p style="font-size:13px;margin-top:24px">최종 업데이트: 2026년 12월 8일 · 계산 기준: 2026년 4대보험 근로자 부담률, 2026년 최저임금 10,320원</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p style="margin:0">© 2026 툴모아 · 무료 생활 계산 도구</p>
+    <nav aria-label="바닥글 링크">
+      <a href="index.html">글자수 계산기</a>
+      <a href="salary.html">3.3% 실수령액</a>
+      <a href="roulette.html">점심 룰렛</a>
+      <a href="severance.html">퇴직금·실업급여</a>
+      <a href="dday.html">디데이</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding:16px 18px;background:#fff6e9;color:#a3520a;border-radius:12px;margin:16px auto;max-width:980px">
+    이 계산기는 자바스크립트로 계산합니다. 브라우저에서 자바스크립트를 켜면 바로 사용할 수 있습니다.
+  </div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var MIN_WAGE = 10320;
+  var WEEKS = 4.345;
+  var PENSION_RATE = 0.0475;
+  var HEALTH_RATE = 0.03595;
+  var LTC_RATE = 0.1314;
+  var EMP_RATE = 0.009;
+  var PENSION_MIN = 410000;
+  var PENSION_MAX = 6590000;
+
+  function num(v) {
+    var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function fmt(n) {
+    var v = Math.round(Number(n) || 0);
+    var neg = v < 0 ? '-' : '';
+    var s = String(Math.abs(v));
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      out += s.charAt(i);
+      var pos = s.length - i;
+      if (pos > 1 && (pos - 1) % 3 === 0) out += ',';
+    }
+    return neg + out;
+  }
+  function won(n) { return fmt(n) + '원'; }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1900);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast('복사했습니다'); }, function () { fallback(text); });
+    } else { fallback(text); }
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? '복사했습니다' : '복사하지 못했습니다. 길게 눌러 선택해 주세요.');
+  }
+
+  /* ---------- 입력 ---------- */
+  function renderBasis() {
+    var mode = document.querySelector('input[name="basis"]:checked').value;
+    var label = { hourly: '시급', daily: '일급', monthly: '월급', yearly: '연봉' }[mode];
+    $('amount-label').textContent = label + ' (세전)';
+    $('amount-hint').textContent = mode === 'hourly' ? '시급을 넣으면 근무 조건으로 월 소득을 계산합니다.'
+      : mode === 'daily' ? '하루 일당을 넣고 월 근무일수를 곱합니다.'
+      : mode === 'yearly' ? '연봉을 12로 나눠 월 소득으로 환산합니다.'
+      : '세전 월 급여를 넣으세요.';
+    $('field-hours').hidden = mode !== 'hourly';
+    $('field-days').hidden = mode !== 'hourly';
+    $('field-monthdays').hidden = mode !== 'daily';
+    $('holiday-switch').hidden = mode !== 'hourly';
+  }
+
+  function grossMonthly() {
+    var mode = document.querySelector('input[name="basis"]:checked').value;
+    var amount = num($('in-amount').value);
+    if (mode === 'hourly') {
+      var h = num($('in-hours').value);
+      var d = num($('in-days').value);
+      var week = h * d;
+      var holiday = ($('chk-holiday').checked && week >= 15) ? Math.min(week, 40) / 40 * 8 : 0;
+      return { monthly: Math.round(amount * (week + holiday) * WEEKS), weekHours: week, holidayHours: holiday };
+    }
+    if (mode === 'daily') {
+      return { monthly: Math.round(amount * num($('in-monthdays').value)), weekHours: null, holidayHours: 0 };
+    }
+    if (mode === 'yearly') {
+      return { monthly: Math.round(amount / 12), weekHours: null, holidayHours: 0 };
+    }
+    return { monthly: Math.round(amount), weekHours: null, holidayHours: 0 };
+  }
+
+  function insurance(gross) {
+    var pensionBase = Math.floor(gross / 1000) * 1000;
+    if (pensionBase < PENSION_MIN) pensionBase = PENSION_MIN;
+    if (pensionBase > PENSION_MAX) pensionBase = PENSION_MAX;
+    var pension = Math.floor(pensionBase * PENSION_RATE);
+    var health = Math.floor(gross * HEALTH_RATE);
+    var ltc = Math.floor(health * LTC_RATE);
+    var emp = Math.floor(gross * EMP_RATE);
+    return { pension: pension, health: health, ltc: ltc, emp: emp, total: pension + health + ltc + emp };
+  }
+
+  /* 연말정산 가정 소득세 추정 (월 환산). 간이세액표의 특별소득공제 근사식을 사용합니다. */
+  function incomeTaxMonthly(gross, dependents, pensionMonthly) {
+    var annual = gross * 12;
+    if (annual <= 0) return { monthly: 0, annual: 0 };
+
+    var ded;
+    if (annual <= 5000000) ded = annual * 0.7;
+    else if (annual <= 15000000) ded = 3500000 + (annual - 5000000) * 0.4;
+    else if (annual <= 45000000) ded = 5500000 + (annual - 15000000) * 0.15;
+    else if (annual <= 100000000) ded = 10000000 + (annual - 45000000) * 0.05;
+    else ded = 12750000 + (annual - 100000000) * 0.02;
+    if (ded > 20000000) ded = 20000000;
+
+    /* 간이세액표가 반영하는 특별소득공제·특별세액공제 상당액(공제대상가족 1명 기준) */
+    var special;
+    if (annual <= 30000000) special = 3100000 + annual * 0.04;
+    else if (annual <= 45000000) special = 4300000 + (annual - 30000000) * 0.05;
+    else special = 5050000 + (annual - 45000000) * 0.05;
+
+    var incomeAmount = annual - ded;
+    var basic = 1500000 * Math.max(1, dependents);
+    var taxable = incomeAmount - basic - pensionMonthly * 12 - special;
+    if (taxable < 0) taxable = 0;
+
+    var brackets = [
+      [14000000, 0.06, 0],
+      [50000000, 0.15, 1260000],
+      [88000000, 0.24, 5760000],
+      [150000000, 0.35, 15440000],
+      [300000000, 0.38, 19940000],
+      [500000000, 0.40, 25940000],
+      [1000000000, 0.42, 35940000],
+      [Infinity, 0.45, 65940000]
+    ];
+    var tax = 0;
+    for (var i = 0; i < brackets.length; i++) {
+      if (taxable <= brackets[i][0]) { tax = taxable * brackets[i][1] - brackets[i][2]; break; }
+    }
+    if (tax < 0) tax = 0;
+
+    var credit = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
+    var cap = annual <= 33000000 ? 740000 : annual <= 70000000 ? 660000 : 500000;
+    if (credit > cap) credit = cap;
+
+    var decided = Math.max(0, tax - credit);
+    var withLocal = decided * 1.1;
+    return { monthly: Math.round(withLocal / 12 / 10) * 10, annual: Math.round(withLocal / 10) * 10, incomeTax: Math.round(decided) };
+  }
+
+  var last = null;
+
+  function render() {
+    var g = grossMonthly();
+    var gross = g.monthly;
+    var dependents = Math.max(1, Math.min(10, Math.round(num($('in-dependents').value)) || 1));
+
+    var freeDeduct = Math.round(gross * 0.033);
+    var freeNet = gross - freeDeduct;
+
+    var ins = insurance(gross);
+    var tax = incomeTaxMonthly(gross, dependents, ins.pension);
+    var insNet = gross - ins.total - tax.monthly;
+
+    $('net-free').textContent = won(freeNet);
+    $('sub-free').textContent = '세전 ' + won(gross) + ' · 공제 ' + won(freeDeduct);
+    $('net-ins').textContent = won(insNet);
+    $('sub-ins').textContent = '세전 ' + won(gross) + ' · 공제 ' + won(ins.total + tax.monthly);
+    $('label-ins').textContent = '4대보험 + 소득세 추정 후';
+
+    $('r-gross').textContent = won(gross);
+    $('r-annual').textContent = won(gross * 12);
+    $('r-free-deduct').textContent = '-' + won(freeDeduct);
+    $('r-free-year').textContent = won(freeNet * 12);
+    $('r-ins-deduct').textContent = '-' + won(ins.total);
+    $('r-tax').textContent = '-' + won(tax.monthly);
+    $('r-ins-year').textContent = won(insNet * 12);
+    $('r-diff').textContent = won(freeNet - insNet);
+    $('r-diff').parentNode.classList.toggle('good', freeNet >= insNet);
+
+    if (g.weekHours !== null) {
+      var monthHours = (g.weekHours + g.holidayHours) * WEEKS;
+      $('r-hours-row').hidden = false;
+      $('r-hours').textContent = Math.round(monthHours) + '시간 (월 평균)';
+    } else {
+      $('r-hours-row').hidden = true;
+    }
+
+    var list = $('ins-list');
+    list.innerHTML = '';
+    [
+      ['국민연금 4.75%', ins.pension],
+      ['건강보험 3.595%', ins.health],
+      ['장기요양보험 (건강보험료의 13.14%)', ins.ltc],
+      ['고용보험 0.9%', ins.emp],
+      ['소득세 + 지방소득세 (추정)', tax.monthly]
+    ].forEach(function (pair) {
+      var li = document.createElement('li');
+      var s = document.createElement('span');
+      s.textContent = pair[0];
+      var b = document.createElement('b');
+      b.textContent = won(pair[1]);
+      li.appendChild(s); li.appendChild(b);
+      list.appendChild(li);
+    });
+
+    var warns = [];
+    var mode = document.querySelector('input[name="basis"]:checked').value;
+    var amount = num($('in-amount').value);
+    if (mode === 'hourly' && amount > 0 && amount < MIN_WAGE) {
+      warns.push('시급이 2026년 최저임금 ' + fmt(MIN_WAGE) + '원보다 낮습니다. 최저임금 미만 지급은 법 위반이 될 수 있습니다.');
+    }
+    if (mode === 'hourly' && g.weekHours !== null && g.weekHours > 0 && g.weekHours < 15) {
+      warns.push('주 15시간 미만이면 주휴수당이 없고, 4대보험 가입 대상에서 제외될 수 있습니다.');
+    }
+    if (gross > 0 && gross < PENSION_MIN) {
+      warns.push('월 급여가 41만 원 미만이면 국민연금 기준소득월액 하한이 적용되어 실제 공제가 더 클 수 있습니다.');
+    }
+    if (gross > 0 && gross < 300000) {
+      warns.push('월 급여가 30만 원 미만이면 4대보험 가입 대상이 아닌 초단시간 근로일 수 있습니다. 계약 형태를 확인하세요.');
+    }
+    if (gross >= PENSION_MAX) {
+      warns.push('국민연금은 기준소득월액 상한 659만 원까지만 부과되어, 고소득 구간에서는 공제 비율이 낮아집니다.');
+    }
+    var warnEl = $('pay-warn');
+    warnEl.innerHTML = '';
+    warns.forEach(function (w) {
+      var p = document.createElement('span');
+      p.textContent = '· ' + w;
+      warnEl.appendChild(p);
+    });
+    warnEl.hidden = warns.length === 0;
+
+    last = { gross: gross, freeNet: freeNet, freeDeduct: freeDeduct, ins: ins, tax: tax, insNet: insNet, mode: mode, weekHours: g.weekHours, holidayHours: g.holidayHours };
+  }
+
+  /* ---------- 이벤트 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="basis"]'), function (r) {
+    r.addEventListener('change', function () {
+      var mode = r.value;
+      var amountEl = $('in-amount');
+      if (mode === 'hourly' && num(amountEl.value) >= 100000) amountEl.value = '10,320';
+      if (mode === 'daily' && num(amountEl.value) >= 100000) amountEl.value = '82,560';
+      if (mode === 'monthly' && num(amountEl.value) < 100000) amountEl.value = '3,000,000';
+      if (mode === 'yearly' && num(amountEl.value) < 10000000) amountEl.value = '36,000,000';
+      renderBasis();
+      render();
+    });
+  });
+
+  ['in-amount', 'in-hours', 'in-days', 'in-monthdays', 'in-dependents', 'chk-holiday'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('in-amount').addEventListener('blur', function () {
+    var v = num(this.value);
+    this.value = v ? fmt(v) : '';
+    render();
+  });
+
+  $('btn-copy').addEventListener('click', function () {
+    if (!last) return;
+    var lines = [
+      '[3.3% 실수령액 계산 결과]',
+      '월 세전 급여: ' + won(last.gross) + ' (연 ' + won(last.gross * 12) + ')',
+      '프리랜서 3.3% 공제: ' + won(last.freeDeduct) + ' → 월 실수령 ' + won(last.freeNet),
+      '4대보험료 공제: ' + won(last.ins.total) + ' → 보험료만 반영 시 ' + won(last.gross - last.ins.total),
+      '  국민연금 ' + won(last.ins.pension) + ' / 건강보험 ' + won(last.ins.health) + ' / 장기요양 ' + won(last.ins.ltc) + ' / 고용보험 ' + won(last.ins.emp),
+      '소득세+지방소득세(추정): ' + won(last.tax.monthly),
+      '4대보험 + 소득세 반영 월 실수령(추정): ' + won(last.insNet),
+      '월 차액(3.3% − 4대보험): ' + won(last.freeNet - last.insNet),
+      '— 툴모아 3.3% 실수령액 계산기 (2026년 기준, 소득세는 추정)'
+    ];
+    copyText(lines.join('\n'));
+  });
+
+  renderBasis();
+  render();
+})();
+</script>
+</body>
+</html>

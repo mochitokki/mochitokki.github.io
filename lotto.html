@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로또번호 뽑기·자동 생성기 (고정수·제외수, 1게임·5게임) | 툴모아</title>
+<meta name="description" content="로또 6/45 번호를 1게임 또는 5게임 한 번에 무작위로 뽑는 무료 도구. 고정수 최대 5개·제외수 최대 10개를 지정할 수 있고, 뽑은 번호는 복사해서 바로 쓸 수 있습니다. 설치·회원가입 없이 브라우저에서만 동작하며 번호는 서버로 전송되지 않습니다.">
+<meta name="keywords" content="로또번호 뽑기, 로또 번호 생성기, 로또 자동 생성, 로또 6/45, 로또 번호 추천, 고정수, 제외수, 로또 5게임, 로또 번호 복사, 무료 로또 번호">
+<meta name="author" content="툴모아">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://mochitokki.github.io/lotto.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="툴모아">
+<meta property="og:title" content="로또번호 뽑기·자동 생성기 (고정수·제외수) | 툴모아">
+<meta property="og:description" content="로또 6/45 번호를 1게임·5게임 한 번에 무작위로. 고정수 5개·제외수 10개까지 지정하고 번호는 복사해서 사용하세요. 서버 전송 없음.">
+<meta property="og:url" content="https://mochitokki.github.io/lotto.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="로또번호 뽑기·자동 생성기 | 툴모아">
+<meta name="twitter:description" content="1게임·5게임 무작위 뽑기, 고정수·제외수 지정, 번호 복사까지 무료로.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "로또번호 뽑기·자동 생성기",
+      "url": "https://mochitokki.github.io/lotto.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "description": "로또 6/45 번호를 1게임 또는 5게임 무작위로 뽑는 무료 웹 도구입니다. 고정수 최대 5개, 제외수 최대 10개를 지정할 수 있고 뽑은 번호를 복사할 수 있으며, 모든 계산은 브라우저 안에서만 실행됩니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "번호를 뽑으면 로또 당첨 확률이 높아지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 로또 6/45는 45개 숫자 중 6개를 고르는 조합이 모두 8,145,060가지이고, 어떤 번호 조합이든 1등 확률은 1/8,145,060으로 같습니다. 이 도구는 번호를 고르는 수고를 덜어 줄 뿐 확률을 바꾸지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "고정수와 제외수는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고정수는 반드시 포함할 번호(최대 5개), 제외수는 절대 넣지 않을 번호(최대 10개)입니다. 예를 들어 생일이나 기념일 숫자를 고정수로 두면, 나머지 자리만 무작위로 채워집니다. 남은 번호가 6개 미만이 되지 않도록 고정수는 5개, 제외수는 10개로 제한했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한 번에 몇 게임까지 뽑을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 페이지에서는 1게임(6개 번호) 또는 5게임(30개 번호)을 한 번에 뽑을 수 있습니다. 실제 로또 구매는 1회 5게임(5,000원)까지 가능하며, 수동과 자동을 섞어도 5게임을 넘을 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "뽑은 번호가 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "저장되지 않습니다. 이 페이지의 뽑기는 사용자의 브라우저 안에서만 실행되고 어떤 값도 서버로 전송되거나 기기에 남지 않습니다. 화면을 새로고침하면 최근 뽑기 목록도 사라지므로, 필요한 번호는 복사 버튼으로 옮겨 두세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "로또는 언제까지 살 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "로또 6/45는 매주 토요일 밤 8시 35분에 추첨하며, 판매는 추첨일 밤 8시에 마감됩니다. 마감 뒤에는 다음 회차로 넘어가므로 구매는 마감 전에 끝내야 합니다. 만 19세 미만은 구매할 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "로또 1등에 당첨되면 세금은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "당첨금 3만 원을 넘으면 기타소득세 20%와 지방소득세 2%를 합한 22%가 원천징수되고, 3억 원을 넘는 금액에는 30%와 3%를 합한 33%가 적용됩니다. 4등 5만 원과 5등 5천 원은 3만 원 이하가 아니어서 4등·5등 모두 22%가 떼어지며, 실제 수령액은 농협은행 지급 시점에 정해집니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "툴모아", "item": "https://mochitokki.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "로또번호 뽑기", "item": "https://mochitokki.github.io/lotto.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --card-2:#fbfcfe;
+  --text:#151922;
+  --muted:#5b6472;
+  --line:#e5e9f1;
+  --brand:#2f6fed;
+  --brand-2:#1e57cc;
+  --brand-soft:#eaf1ff;
+  --ok:#0f7a45;
+  --warn:#a3520a;
+  --warn-soft:#fff6e9;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(16,24,40,.06);
+  --radius:18px;
+  --accent-a:#2f6fed;
+  --accent-b:#5b48e6;
+  --board-1:#243a63; --board-2:#0f1a30; --board-3:#0a1222;
+  --b1:#fbc400; --i1:#4a3400;
+  --b2:#69c8f2; --i2:#0b3d57;
+  --b3:#ff7272; --i3:#ffffff;
+  --b4:#aaaaaa; --i4:#2f343c;
+  --b5:#b0d840; --i5:#2d3a00;
+  --tint1:#fdf0c2; --tint2:#dff1fb; --tint3:#ffe3e3; --tint4:#edeff3; --tint5:#eef7d6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1117;
+    --card:#161b23;
+    --card-2:#1b212b;
+    --text:#e9edf4;
+    --muted:#9aa5b4;
+    --line:#252d3a;
+    --brand:#7aa2ff;
+    --brand-2:#a8c0ff;
+    --brand-soft:#1b2740;
+    --warn:#f2b46b;
+    --warn-soft:#2a2013;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    --tint1:#3a3312; --tint2:#123647; --tint3:#422424; --tint4:#2c3038; --tint5:#2e3a13;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--text);padding:10px 14px;border-radius:0 0 10px 0;z-index:99}
+.skip:focus{left:0}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.head-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:inline-flex;align-items:center;gap:9px;color:var(--text);font-weight:800;letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#2f6fed,#7b3ff2);color:#fff}
+.logo svg{width:18px;height:18px}
+.brand-name{font-size:17px}
+.head-note{font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:999px}
+
+/* hero */
+.hero{padding:34px 0 14px}
+.hero h1{font-size:clamp(22px,3.6vw,31px);line-height:1.32;letter-spacing:-.03em;margin:0 0 12px;font-weight:850}
+.hero .lead{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:16px 0 0}
+.chips li{font-size:12.5px;font-weight:600;color:var(--brand-2);background:var(--brand-soft);padding:5px 11px;border-radius:999px}
+.crumb{font-size:12.5px;color:var(--muted);margin:18px 0 -6px}
+.crumb a{color:var(--muted)}
+.crumb a:hover{color:var(--brand)}
+
+/* ad */
+.ad-slot{margin:18px 0}
+.ad-slot:empty{display:none}
+
+/* tool panel */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:16px 0 8px}
+.tool-head h2{font-size:19px;margin:0 0 6px;letter-spacing:-.02em}
+.tool-head p{margin:0 0 16px;color:var(--muted);font-size:14px}
+
+/* draw board */
+.board{
+  position:relative;overflow:hidden;border-radius:22px;padding:14px 14px 12px;
+  background:radial-gradient(115% 80% at 50% -18%,var(--board-1) 0%,var(--board-2) 52%,var(--board-3) 100%);
+  color:#eef3ff;border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 22px 40px -22px rgba(8,15,30,.7),inset 0 1px 0 rgba(255,255,255,.10);
+  isolation:isolate;
+}
+.board::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.6px);
+  background-size:15px 15px;opacity:.5;
+  -webkit-mask-image:radial-gradient(88% 68% at 50% 4%,#000 25%,transparent 78%);
+  mask-image:radial-gradient(88% 68% at 50% 4%,#000 25%,transparent 78%);
+}
+.board.is-drawing{animation:knock .42s ease}
+@keyframes knock{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(-2px,1px,0)}50%{transform:translate3d(2px,-1px,0)}75%{transform:translate3d(-1px,0,0)}100%{transform:translate3d(0,0,0)}}
+.board-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 3px 10px}
+.board-label{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:rgba(232,240,255,.72)}
+.lamps{display:inline-flex;gap:4px}
+.lamps i{width:6px;height:6px;border-radius:50%;background:#ffc400;opacity:.4}
+.lamps i:nth-child(2){background:#6ee7a8}
+.lamps i:nth-child(3){background:#ff8a7a}
+.lamps.live i{animation:blink 1.1s infinite}
+.lamps.live i:nth-child(2){animation-delay:.18s}
+.lamps.live i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.round-chip{font-size:11.5px;font-weight:800;color:#231800;background:linear-gradient(180deg,#ffd84d,#ffc400);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.results{min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.game-row{display:flex;align-items:center;gap:8px;padding:5px 2px;min-width:0}
+.game-row+.game-row{border-top:1px dashed rgba(255,255,255,.11)}
+.game-row.single{flex-direction:column;gap:9px;padding:8px 2px 10px}
+.game-row.single .balls{justify-content:center;flex-wrap:wrap}
+.row-label{flex:0 0 auto;width:17px;text-align:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:700;color:rgba(255,212,81,.92)}
+.balls{display:flex;align-items:center;gap:6px;min-width:0}
+.game-row.multi .balls{gap:5px}
+.hint-empty{margin:6px 0 10px;text-align:center;font-size:13px;color:rgba(230,238,255,.62)}
+.ghost-row{display:flex;justify-content:center;gap:7px;padding:4px 0 10px}
+.ball{
+  --sz:44px;position:relative;flex:0 0 auto;width:var(--sz);height:var(--sz);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:calc(var(--sz) * .39);letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+  color:var(--ball-ink);
+  background:
+    radial-gradient(circle at 33% 25%,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 48%),
+    radial-gradient(circle at 50% 128%,rgba(0,0,0,.24) 0%,rgba(0,0,0,0) 58%),
+    var(--ball-color);
+  box-shadow:inset 0 -2px 5px rgba(0,0,0,.18),0 3px 7px -2px rgba(3,8,20,.55);
+  -webkit-user-select:none;user-select:none;
+}
+.ball.r1{--ball-color:var(--b1);--ball-ink:var(--i1)}
+.ball.r2{--ball-color:var(--b2);--ball-ink:var(--i2)}
+.ball.r3{--ball-color:var(--b3);--ball-ink:var(--i3)}
+.ball.r4{--ball-color:var(--b4);--ball-ink:var(--i4)}
+.ball.r5{--ball-color:var(--b5);--ball-ink:var(--i5)}
+.game-row.single .ball{--sz:clamp(39px,8vw,50px)}
+.game-row.multi .ball{--sz:clamp(26px,7.2vw,32px)}
+.ball.pop{animation:pop .52s cubic-bezier(.2,1.45,.38,1) both;animation-delay:var(--d,0ms)}
+@keyframes pop{0%{transform:scale(.25) translateY(-10px);opacity:0}55%{transform:scale(1.13) translateY(1px);opacity:1}78%{transform:scale(.96)}100%{transform:scale(1) translateY(0);opacity:1}}
+.ball.ghost{--sz:clamp(34px,7vw,42px);background:rgba(255,255,255,.055);color:rgba(228,238,255,.30);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);font-weight:700}
+.balls.rolling .ball{animation:none;filter:blur(.4px);opacity:.8}
+.copy-mini{
+  margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  border:1px solid rgba(255,255,255,.20);background:rgba(255,255,255,.07);color:rgba(233,240,255,.88);
+  font-size:11px;font-weight:700;padding:5px 8px;border-radius:9px;cursor:pointer;transition:.15s;
+}
+.copy-mini:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32)}
+.copy-mini:active{transform:scale(.96)}
+.copy-mini svg{width:12px;height:12px}
+.copy-mini.wide{margin:0;width:100%;justify-content:center;padding:8px;font-size:12px;border-radius:11px}
+.board-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:8px 4px 0;border-top:1px solid rgba(255,255,255,.09);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.16em;color:rgba(220,232,255,.42)}
+.copy-fallback{margin:8px 2px 2px}
+.copy-fallback[hidden]{display:none}
+.copy-fallback textarea{display:block;width:100%;resize:none;border-radius:10px;border:1px dashed rgba(255,255,255,.42);background:rgba(255,255,255,.10);color:#eaf0ff;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.55;letter-spacing:.02em;padding:9px 11px;-webkit-user-select:text;user-select:text}
+.copy-fallback p{margin:5px 2px 0;font-size:11px;color:rgba(230,238,255,.62)}
+
+/* draw buttons */
+.drawbar{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:14px}
+.btn-draw{
+  position:relative;overflow:hidden;border:1px solid transparent;border-radius:15px;padding:13px 8px 12px;
+  cursor:pointer;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.02em;
+  display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .12s,box-shadow .18s,filter .18s;
+}
+.btn-draw small{font-size:10.5px;font-weight:700;opacity:.72}
+.btn-draw:active{transform:translateY(1px) scale(.99)}
+.btn-draw.red{background:linear-gradient(180deg,#ff6a52,#e23a2e 55%,#c22a20);color:#fff;box-shadow:0 14px 26px -14px rgba(226,58,46,.95),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn-draw.gold{background:linear-gradient(180deg,#ffe071,#ffc400 58%,#f0ab00);color:#2a1d00;box-shadow:0 14px 26px -14px rgba(255,196,0,.9),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-draw[disabled]{filter:saturate(.55) brightness(.92);cursor:default}
+.btn-draw:focus-visible,.copy-mini:focus-visible,.num:focus-visible,.mode-btn:focus-visible,summary:focus-visible,.mini-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* settings */
+.settings{margin-top:16px;border:1px solid var(--line);border-radius:15px;background:var(--card-2);overflow:hidden}
+.settings>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:13px 15px}
+.settings>summary::-webkit-details-marker{display:none}
+.sum-title{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.sum-pill{font-size:11px;font-weight:700;color:var(--muted);background:var(--brand-soft);border-radius:999px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.sum-arrow{margin-left:auto;width:18px;height:18px;color:var(--muted);transition:transform .2s}
+details[open] .sum-arrow{transform:rotate(180deg)}
+.settings-body{padding:0 14px 14px}
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:13px;border:1px solid var(--line)}
+.mode-btn{border:0;background:transparent;border-radius:10px;padding:9px 6px;cursor:pointer;font:inherit;font-size:13px;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s}
+.mode-btn b{font-size:11px;font-weight:800;opacity:.8;font-variant-numeric:tabular-nums}
+.mode-btn.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px -4px rgba(20,30,50,.3)}
+.mode-btn.on[data-mode="fixed"]{color:#d92b2b}
+.settings-hint{margin:9px 2px 8px;font-size:12px;color:var(--muted);line-height:1.5}
+.num-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.num{
+  position:relative;height:35px;border:0;border-radius:9px;cursor:pointer;font:inherit;
+  font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text);
+  background:var(--tint);transition:transform .12s,box-shadow .15s,background .15s,color .15s,opacity .15s;
+}
+.num:active{transform:scale(.94)}
+.num.r1{background:var(--tint1);--ball-color:var(--b1);--ball-ink:var(--i1)}
+.num.r2{background:var(--tint2);--ball-color:var(--b2);--ball-ink:var(--i2)}
+.num.r3{background:var(--tint3);--ball-color:var(--b3);--ball-ink:var(--i3)}
+.num.r4{background:var(--tint4);--ball-color:var(--b4);--ball-ink:var(--i4)}
+.num.r5{background:var(--tint5);--ball-color:var(--b5);--ball-ink:var(--i5)}
+.num[data-s="fixed"]{background:var(--ball-color);color:var(--ball-ink);box-shadow:0 0 0 2px var(--card-2),0 0 0 3.5px var(--ball-color)}
+.num[data-s="excluded"]{background:transparent;color:var(--muted);text-decoration:line-through;box-shadow:inset 0 0 0 1px var(--line);opacity:.62}
+.settings-foot{display:flex;gap:8px;margin-top:11px}
+.mini-btn{flex:1;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:11px;padding:9px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
+.mini-btn:hover{color:var(--text);border-color:var(--brand)}
+
+/* recent + note */
+.recent{margin-top:16px;border-top:1px dashed var(--line);padding-top:13px}
+.recent-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.recent-head h3{margin:0;font-size:13px;font-weight:800;letter-spacing:-.02em}
+.recent-head span{font-size:11.5px;color:var(--muted)}
+.recent-line{display:flex;align-items:center;gap:4px;padding:3px 0}
+.recent-label{width:13px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;color:var(--muted)}
+.ball.sm{--sz:23px;font-size:10px;letter-spacing:-.05em;box-shadow:inset 0 -1px 3px rgba(0,0,0,.16),0 2px 4px -2px rgba(3,8,20,.5)}
+.recent-empty{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.tool-note{margin:14px 2px 0;font-size:12px;color:var(--muted);display:flex;gap:7px;align-items:flex-start}
+.tool-note svg{flex:0 0 auto;width:15px;height:15px;margin-top:3px;color:var(--warn)}
+
+/* doc / SEO */
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 24px;margin:26px 0 8px}
+.doc h2{font-size:19px;letter-spacing:-.02em;margin:30px 0 10px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:16px;margin:22px 0 8px}
+.doc p{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.doc ol,.doc ul{color:var(--muted);font-size:14.5px;padding-left:20px;margin:0 0 12px}
+.doc li{margin:5px 0}
+.doc strong{color:var(--text)}
+.doc code{background:var(--brand-soft);color:var(--brand-2);padding:1px 6px;border-radius:6px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formula{background:var(--card-2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--text);margin:0 0 12px;font-variant-numeric:tabular-nums}
+.table-wrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:13px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:420px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--card-2);color:var(--text);font-weight:800;font-size:12.5px;white-space:nowrap}
+td{color:var(--muted)}
+td:first-child{color:var(--text);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.faq{border:1px solid var(--line);border-radius:13px;background:var(--card-2);margin:8px 0;overflow:hidden}
+.faq summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-weight:800;font-size:18px;line-height:1}
+.faq[open] summary::after{content:"−"}
+.faq .a{padding:0 16px 14px;color:var(--muted);font-size:14px}
+.faq .a p:last-child{margin-bottom:0}
+.callout{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--warn);margin:14px 0}
+.callout strong{color:inherit}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;color:var(--muted);font-size:13px}
+.site-foot .foot-inner{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
+.site-foot nav{display:flex;gap:14px;flex-wrap:wrap}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#111827;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.24s;z-index:80;max-width:calc(100% - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:760px){
+  .copy-mini{margin-left:14px}
+  .game-row.multi{justify-content:center}
+  .game-row.multi .ball{--sz:36px}
+  .ball.sm{--sz:24px;font-size:10.5px}
+}
+@media (max-width:560px){
+  .tool{padding:16px 14px}
+  .doc{padding:22px 18px}
+  .hero{padding:26px 0 10px}
+  .num{height:32px;font-size:12.5px}
+  .ball.sm{--sz:20px;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <rect x="4" y="3" width="16" height="18" rx="3.2"></rect>
+          <path d="M8 8.2h8M8 12.2h2M12.4 12.2h2M16.8 12.2h.01M8 16.2h2M12.4 16.2h2M16.8 16.2h.01"></path>
+        </svg>
+      </span>
+      <span class="brand-name">툴모아</span>
+    </a>
+    <span class="head-note">무료 · 회원가입 없음</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">툴모아</a> › 로또번호 뽑기</p>
+
+    <section class="hero">
+      <h1>로또번호 뽑기 · 자동 생성기</h1>
+      <p class="lead">1게임이면 번호 6개, 5게임이면 30개를 한 번에 무작위로 뽑습니다. 생일·기념일처럼 꼭 넣고 싶은 숫자는 <strong>고정수</strong>로, 피하고 싶은 숫자는 <strong>제외수</strong>로 지정할 수 있어요. 뽑은 번호는 버튼 한 번으로 복사됩니다.</p>
+      <ul class="chips">
+        <li>서버 전송 없음</li>
+        <li>1게임 · 5게임</li>
+        <li>고정수 5개 · 제외수 10개</li>
+        <li>번호 복사</li>
+      </ul>
+    </section>
+
+    <!-- Google AdSense Slot : 상단 (헤더 아래 · 반응형) -->
+    <div class="ad-slot" id="ad-top" aria-hidden="true">
+      <!-- 애드센스 승인 후 이 안에 <ins class="adsbygoogle" ...> 코드를 붙여 넣으세요. 자세한 방법은 README.md 참고. -->
+    </div>
+
+    <section class="tool" aria-label="로또번호 뽑기 도구">
+      <div class="tool-head">
+        <h2>번호 뽑기</h2>
+        <p>아래 버튼을 누르면 번호가 순서대로 튀어나옵니다. 같은 번호는 한 게임에 두 번 나오지 않습니다.</p>
+      </div>
+
+      <div class="board" id="board" aria-label="뽑은 번호">
+        <div class="board-top">
+          <span class="board-label"><span class="lamps" id="lamps"><i></i><i></i><i></i></span>추첨 결과</span>
+          <span class="round-chip" id="round-chip">6/45</span>
+        </div>
+        <div class="results" id="results"></div>
+        <div class="copy-fallback" id="copy-fallback" hidden>
+          <label class="sr-only" for="copy-text">복사할 번호</label>
+          <textarea id="copy-text" rows="2" readonly spellcheck="false"></textarea>
+          <p>번호를 길게 눌러 복사한 뒤 붙여넣으세요</p>
+        </div>
+        <div class="board-foot">
+          <span>LOTTO 6/45</span>
+          <span>AUTO RANDOM</span>
+        </div>
+      </div>
+
+      <div class="drawbar">
+        <button class="btn-draw red" id="btn1" type="button">1게임<small>6개 번호</small></button>
+        <button class="btn-draw gold" id="btn5" type="button">5게임<small>한 번에 5줄</small></button>
+      </div>
+
+      <details class="settings" id="settings">
+        <summary>
+          <span class="sum-title">고정수 · 제외수</span>
+          <span class="sum-pill" id="sum-pill">고정 0 · 제외 0</span>
+          <svg class="sum-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="settings-body">
+          <div class="mode-row" role="group" aria-label="지정 모드">
+            <button class="mode-btn on" type="button" data-mode="fixed" aria-pressed="true">고정수 <b id="fix-count">0/5</b></button>
+            <button class="mode-btn" type="button" data-mode="exclude" aria-pressed="false">제외수 <b id="exc-count">0/10</b></button>
+          </div>
+          <p class="settings-hint" id="mode-hint">고정수 모드입니다. 꼭 넣고 싶은 숫자를 최대 5개까지 눌러 주세요.</p>
+          <div class="num-grid" id="grid" role="group" aria-label="숫자 1부터 45"></div>
+          <div class="settings-foot">
+            <button class="mini-btn" id="btn-reset" type="button">전체 해제</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="recent">
+        <div class="recent-head">
+          <h3>최근 뽑기</h3>
+          <span id="recent-count">이번 방문 0회</span>
+        </div>
+        <div id="recent-list"><p class="recent-empty">아직 뽑은 번호가 없습니다.</p></div>
+      </div>
+
+      <p class="tool-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8.2v.01M12 11.5v4.6"></path></svg>
+        <span>번호는 무작위로 뽑을 뿐, 당첨 확률을 높여 주지는 않습니다. 로또 6/45는 어떤 조합이든 1등 확률이 같습니다. 구매는 만 19세 이상만 가능합니다.</span>
+      </p>
+    </section>
+
+    <!-- Google AdSense Slot : 중단 (도구와 안내 콘텐츠 사이 · 반응형) -->
+    <div class="ad-slot" id="ad-mid" aria-hidden="true"></div>
+
+    <section class="doc" id="guide">
+      <h2>사용법</h2>
+      <ol>
+        <li><strong>1게임</strong> 또는 <strong>5게임</strong> 버튼을 누르면 번호가 순서대로 나옵니다. 다시 누르면 새 번호로 바뀝니다.</li>
+        <li>게임별 <strong>복사</strong> 버튼을 누르면 그 줄의 번호가 클립보드에 담깁니다. 판매점에서 수동으로 적을 때 그대로 붙여 넣으면 됩니다.</li>
+        <li>생일·기념일처럼 꼭 넣고 싶은 숫자는 <strong>고정수 · 제외수</strong>를 열어 <strong>고정수</strong> 탭에서, 피하고 싶은 숫자는 <strong>제외수</strong> 탭에서 눌러 지정합니다.</li>
+        <li>지정한 숫자는 다시 누르면 해제되고, <strong>전체 해제</strong>로 한 번에 지울 수 있습니다.</li>
+      </ol>
+
+      <h2>로또 6/45 규칙과 확률</h2>
+      <p>로또 6/45는 1부터 45까지의 숫자 중 서로 다른 6개를 고르는 복권입니다. 1게임에 1,000원이고, 1회 구매는 5게임(5,000원)까지 가능합니다. 추첨은 매주 토요일 밤 8시 35분에 진행되며 판매는 같은 날 밤 8시에 마감됩니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>등수</th><th>맞힌 개수</th><th>당첨 확률</th><th>당첨금</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1등</td><td>6개</td><td>1 / 8,145,060</td><td>당첨금 총액을 나눠 지급</td></tr>
+            <tr><td>2등</td><td>5개 + 보너스</td><td>1 / 1,357,510</td><td>당첨금 총액을 나눠 지급</td></tr>
+            <tr><td>3등</td><td>5개</td><td>1 / 35,724</td><td>당첨금 총액을 나눠 지급</td></tr>
+            <tr><td>4등</td><td>4개</td><td>1 / 733</td><td>고정 50,000원</td></tr>
+            <tr><td>5등</td><td>3개</td><td>1 / 45</td><td>고정 5,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>1등 확률 1/8,145,060은 45개 중 6개를 고르는 조합의 수 <code>45C6</code>과 같습니다. 5등(3개 일치)도 45게임 중 1게임꼴이라, 5게임을 사면 3개 이상 맞힐 확률이 약 10.6%입니다. 어떤 번호를 뽑아도 이 확률은 달라지지 않습니다.</p>
+
+      <h2>번호 색상은 왜 다를까요?</h2>
+      <p>동행복권 로또 6/45는 번호대마다 공 색을 구분합니다. 이 페이지도 같은 색을 써서 번호대를 한눈에 알아볼 수 있게 했습니다.</p>
+      <ul>
+        <li><strong>1 ~ 10</strong> 노랑 · <strong>11 ~ 20</strong> 파랑 · <strong>21 ~ 30</strong> 빨강 · <strong>31 ~ 40</strong> 회색 · <strong>41 ~ 45</strong> 초록</li>
+      </ul>
+      <p>번호는 항상 작은 수부터 순서대로 정렬해 보여 줍니다. 실제 용지에 적을 때도 오름차순이 확인하기 쉽습니다.</p>
+
+      <h2>고정수·제외수를 쓰는 이유</h2>
+      <p>확률은 그대로지만, 번호를 고르는 시간을 줄이고 취향을 반영할 수 있습니다.</p>
+      <ul>
+        <li><strong>고정수</strong> — 생일, 기념일, 좋아하는 선수 등 매주 같은 숫자를 넣고 싶을 때. 최대 5개.</li>
+        <li><strong>제외수</strong> — 최근에 자주 나온 숫자, 또는 끝수 4처럼 피하고 싶은 숫자를 뺄 때. 최대 10개.</li>
+        <li>고정수를 5개 두면 남은 한 자리만 무작위로 채워지므로, 같은 조합이 반복될 수 있습니다.</li>
+      </ul>
+      <p>고정수와 제외수는 서로 겹칠 수 없습니다. 같은 숫자를 다른 쪽에 지정하면 이전 지정이 자동으로 풀립니다.</p>
+
+      <h2>주의할 점</h2>
+      <div class="callout">
+        <strong>복권은 오락입니다.</strong> 감당할 수 있는 금액 안에서만 구매하세요. 구매·환불·당첨금 지급은 동행복권과 판매점의 안내를 따르며, 이 페이지는 번호를 뽑는 도구일 뿐 구매를 대신하지 않습니다.
+      </div>
+      <ul>
+        <li>만 19세 미만은 복권을 구매할 수 없습니다.</li>
+        <li>당첨금 3만 원 초과분은 기타소득세 20%와 지방소득세 2%가 원천징수되고, 3억 원 초과분에는 33%가 적용됩니다.</li>
+        <li>도박으로 인한 문제가 걱정된다면 한국도박문제예방치유원 <strong>1336</strong>에서 24시간 무료 상담을 받을 수 있습니다.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>번호를 뽑으면 당첨 확률이 높아지나요?</summary>
+        <div class="a"><p>아니요. 로또 6/45는 45개 숫자 중 6개를 고르는 조합이 모두 8,145,060가지이고, 어떤 조합이든 1등 확률은 1/8,145,060으로 같습니다. 이 도구는 번호를 고르는 수고를 덜어 줄 뿐 확률을 바꾸지 않습니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>고정수와 제외수는 무엇인가요?</summary>
+        <div class="a"><p>고정수는 반드시 포함할 번호(최대 5개), 제외수는 절대 넣지 않을 번호(최대 10개)입니다. 남은 번호가 6개 미만이 되지 않도록 고정수는 5개, 제외수는 10개로 제한했습니다. 두 목록은 서로 겹치지 않습니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>한 번에 몇 게임까지 뽑을 수 있나요?</summary>
+        <div class="a"><p>이 페이지에서는 1게임(6개) 또는 5게임(30개)을 한 번에 뽑습니다. 실제 구매는 1회 5게임(5,000원)까지 가능하고, 수동과 자동을 섞어도 5게임을 넘을 수 없습니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>뽑은 번호가 저장되나요?</summary>
+        <div class="a"><p>저장되지 않습니다. 뽑기는 브라우저 안에서만 실행되고 어떤 값도 서버로 전송되거나 기기에 남지 않습니다. 새로고침하면 최근 뽑기 목록도 사라지므로 필요한 번호는 복사해 두세요.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>로또는 언제까지 살 수 있나요?</summary>
+        <div class="a"><p>매주 토요일 밤 8시 35분에 추첨하고, 판매는 추첨일 밤 8시에 마감됩니다. 마감 뒤에는 다음 회차로 넘어갑니다. 만 19세 미만은 구매할 수 없습니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>1등에 당첨되면 세금은 얼마인가요?</summary>
+        <div class="a"><p>당첨금 3만 원을 넘으면 22%(소득세 20% + 지방소득세 2%)가 원천징수되고, 3억 원을 넘는 금액에는 33%(30% + 3%)가 적용됩니다. 4등 5만 원과 5등 5천 원도 3만 원을 넘어 22%가 떼어지며, 실제 수령액은 농협은행 지급 시점에 정해집니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>같은 번호가 두 번 나오지 않나요?</summary>
+        <div class="a"><p>한 게임 안에서는 같은 번호가 두 번 나오지 않습니다. 다만 5게임을 뽑을 때 게임끼리 번호가 겹치거나 조합이 같아질 수는 있습니다. 실제 로또도 게임 간 중복을 막지 않습니다.</p></div>
+      </details>
+
+      <h2>개인정보 처리 안내</h2>
+      <p>이 페이지의 모든 뽑기는 사용자의 브라우저 안에서만 실행됩니다. 지정한 고정수·제외수와 뽑은 번호는 서버로 전송되거나 저장되지 않으며, 새로고침하면 모두 사라집니다. 회원가입이나 로그인도 필요하지 않습니다.</p>
+      <p>사이트에 Google AdSense 광고가 게재될 경우, Google과 그 파트너는 광고 제공을 위해 쿠키를 사용할 수 있습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+
+      <p style="font-size:13px;margin-top:24px">최종 업데이트: 2026년 12월 8일 · 확률은 로또 6/45 조합 수(45C6 = 8,145,060) 기준으로 계산했습니다.</p>
+    </section>
+
+    <!-- Google AdSense Slot : 하단 (푸터 위 · 반응형) -->
+    <div class="ad-slot" id="ad-bottom" aria-hidden="true"></div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p style="margin:0">© 2026 툴모아 · 무료 생활 계산 도구</p>
+    <nav aria-label="바닥글 링크">
+      <a href="index.html">글자수 계산기</a>
+      <a href="index.html#insta">인스타 줄바꿈</a>
+      <a href="index.html#pay">주휴수당 계산기</a>
+      <a href="image-resize.html">이미지 변환기</a>
+      <a href="lotto.html">로또번호 뽑기</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding:16px 18px;background:#fff6e9;color:#a3520a;border-radius:12px;margin:16px auto;max-width:980px">
+    이 도구는 자바스크립트로 번호를 뽑습니다. 브라우저에서 자바스크립트를 켜면 바로 사용할 수 있습니다.
+  </div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var FIX_MAX = 5, EXC_MAX = 10;
+  var $ = function (id) { return document.getElementById(id); };
+  var board = $('board'), resultsEl = $('results'), gridEl = $('grid');
+  var btn1 = $('btn1'), btn5 = $('btn5');
+  var sumPill = $('sum-pill'), fixCount = $('fix-count'), excCount = $('exc-count');
+  var modeHint = $('mode-hint'), toastEl = $('toast'), recentList = $('recent-list');
+
+  var state = { fixed: [], excluded: [] };
+  var mode = 'fixed';
+  var drawing = false;
+  var recent = [];
+  var toastTimer = null;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function rangeClass(n) {
+    if (n <= 10) return 'r1';
+    if (n <= 20) return 'r2';
+    if (n <= 30) return 'r3';
+    if (n <= 40) return 'r4';
+    return 'r5';
+  }
+  function uniqueSorted(list) {
+    var seen = {}, out = [];
+    (list || []).forEach(function (n) {
+      n = parseInt(n, 10);
+      if (n >= 1 && n <= 45 && !seen[n]) { seen[n] = 1; out.push(n); }
+    });
+    return out.sort(function (a, b) { return a - b; });
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
+
+  /* ---- balls ---- */
+  function makeBall(n, delay, small) {
+    var b = document.createElement('span');
+    b.className = 'ball ' + rangeClass(n) + (small ? ' sm' : ' pop');
+    if (delay) b.style.setProperty('--d', delay + 'ms');
+    b.textContent = pad(n);
+    return b;
+  }
+  function makeGhost() {
+    var b = document.createElement('span');
+    b.className = 'ball ghost';
+    b.textContent = '?';
+    return b;
+  }
+  function renderEmpty() {
+    resultsEl.innerHTML = '';
+    var row = document.createElement('div');
+    row.className = 'ghost-row';
+    for (var i = 0; i < 6; i++) row.appendChild(makeGhost());
+    resultsEl.appendChild(row);
+    var hint = document.createElement('p');
+    hint.className = 'hint-empty';
+    hint.textContent = '아래 버튼을 누르면 번호 6개를 뽑습니다';
+    resultsEl.appendChild(hint);
+  }
+  function renderRolling(count) {
+    resultsEl.innerHTML = '';
+    for (var g = 0; g < count; g++) {
+      var row = document.createElement('div');
+      row.className = 'game-row ' + (count === 1 ? 'single' : 'multi');
+      if (count > 1) {
+        var lab = document.createElement('span');
+        lab.className = 'row-label';
+        lab.textContent = String.fromCharCode(65 + g);
+        row.appendChild(lab);
+      }
+      var balls = document.createElement('div');
+      balls.className = 'balls rolling';
+      for (var i = 0; i < 6; i++) balls.appendChild(makeBall(1 + Math.floor(Math.random() * 45), 0, false));
+      row.appendChild(balls);
+      resultsEl.appendChild(row);
+    }
+  }
+  function renderGames(games) {
+    resultsEl.innerHTML = '';
+    var single = games.length === 1;
+    games.forEach(function (line, gi) {
+      var row = document.createElement('div');
+      row.className = 'game-row ' + (single ? 'single' : 'multi');
+      if (!single) {
+        var lab = document.createElement('span');
+        lab.className = 'row-label';
+        lab.textContent = String.fromCharCode(65 + gi);
+        row.appendChild(lab);
+      }
+      var balls = document.createElement('div');
+      balls.className = 'balls';
+      line.forEach(function (n, bi) { balls.appendChild(makeBall(n, gi * 90 + bi * 55, false)); });
+      row.appendChild(balls);
+
+      var copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'copy-mini' + (single ? ' wide' : '');
+      copy.setAttribute('aria-label', (single ? '' : String.fromCharCode(65 + gi) + '게임 ') + '번호 복사');
+      copy.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"></rect><path d="M6.5 15H5.4A2.4 2.4 0 0 1 3 12.6V5.4A2.4 2.4 0 0 1 5.4 3h7.2A2.4 2.4 0 0 1 15 5.4V6.5"></path></svg><span>복사</span>';
+      copy.addEventListener('click', function () { copyText(line.map(pad).join(' '), '번호를 복사했습니다 · ' + line.map(pad).join(' '), 1); });
+      row.appendChild(copy);
+      resultsEl.appendChild(row);
+    });
+  }
+
+  /* ---- copy ---- */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, msg, lines) {
+    var ok = function () { hideCopyFallback(); toast(msg); };
+    var fail = function () { showCopyFallback(text, lines || 1); toast('번호를 길게 눌러 복사해 주세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, function () { if (fallbackCopy(text)) ok(); else fail(); });
+    } else {
+      fail();
+    }
+  }
+  function showCopyFallback(text, lines) {
+    var box = $('copy-fallback'), ta = $('copy-text');
+    if (!box || !ta) return;
+    ta.value = text;
+    ta.rows = Math.max(2, Math.min(6, lines + 1));
+    box.hidden = false;
+    try { ta.focus(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+  }
+  function hideCopyFallback() {
+    var box = $('copy-fallback');
+    if (box) box.hidden = true;
+  }
+
+  /* ---- recent list (session only) ---- */
+  function renderRecent() {
+    recentList.innerHTML = '';
+    $('recent-count').textContent = '이번 방문 ' + recent.length + '회';
+    if (!recent.length) {
+      var p = document.createElement('p');
+      p.className = 'recent-empty';
+      p.textContent = '아직 뽑은 번호가 없습니다.';
+      recentList.appendChild(p);
+      return;
+    }
+    recent.forEach(function (line, idx) {
+      var row = document.createElement('div');
+      row.className = 'recent-line';
+      var lab = document.createElement('span');
+      lab.className = 'recent-label';
+      lab.textContent = recent.length > 1 ? pad(recent.length - idx) : '';
+      row.appendChild(lab);
+      line.forEach(function (n) { row.appendChild(makeBall(n, 0, true)); });
+      recentList.appendChild(row);
+    });
+  }
+
+  /* ---- picking ---- */
+  function pickLine() {
+    var taken = {}, fixed = state.fixed.slice();
+    state.excluded.forEach(function (n) { taken[n] = 1; });
+    fixed.forEach(function (n) { taken[n] = 1; });
+    var pool = [];
+    for (var n = 1; n <= 45; n++) if (!taken[n]) pool.push(n);
+    var need = Math.max(0, 6 - fixed.length);
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    return fixed.concat(pool.slice(0, need)).sort(function (a, b) { return a - b; });
+  }
+  function pickGames(count) {
+    var out = [];
+    for (var i = 0; i < count; i++) out.push(pickLine());
+    return out;
+  }
+
+  function draw(count) {
+    if (drawing) return;
+    drawing = true;
+    btn1.disabled = true;
+    btn5.disabled = true;
+    board.classList.add('is-drawing');
+    $('lamps').classList.add('live');
+    hideCopyFallback();
+    renderRolling(count);
+
+    var ticks = 0;
+    var timer = setInterval(function () {
+      ticks++;
+      var balls = resultsEl.querySelectorAll('.ball');
+      for (var i = 0; i < balls.length; i++) {
+        var v = 1 + Math.floor(Math.random() * 45);
+        balls[i].textContent = pad(v);
+        balls[i].className = 'ball ' + rangeClass(v);
+      }
+      if (ticks >= 4) clearInterval(timer);
+    }, 62);
+
+    setTimeout(function () {
+      clearInterval(timer);
+      var games = pickGames(count);
+      board.classList.remove('is-drawing');
+      $('lamps').classList.remove('live');
+      renderGames(games);
+
+      games.forEach(function (line) {
+        recent.unshift(line);
+      });
+      recent = recent.slice(0, 5);
+      renderRecent();
+
+      setTimeout(function () {
+        drawing = false;
+        btn1.disabled = false;
+        btn5.disabled = false;
+      }, 120);
+    }, 268);
+  }
+
+  /* ---- settings ---- */
+  function renderGrid() {
+    var frag = document.createDocumentFragment();
+    for (var n = 1; n <= 45; n++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'num ' + rangeClass(n);
+      b.textContent = n;
+      b.dataset.n = String(n);
+      var st = state.fixed.indexOf(n) >= 0 ? 'fixed' : (state.excluded.indexOf(n) >= 0 ? 'excluded' : '');
+      if (st) b.dataset.s = st;
+      b.setAttribute('aria-pressed', st ? 'true' : 'false');
+      b.setAttribute('aria-label', n + '번' + (st === 'fixed' ? ' 고정수' : st === 'excluded' ? ' 제외수' : ''));
+      frag.appendChild(b);
+    }
+    gridEl.innerHTML = '';
+    gridEl.appendChild(frag);
+  }
+  function syncUI() {
+    fixCount.textContent = state.fixed.length + '/' + FIX_MAX;
+    excCount.textContent = state.excluded.length + '/' + EXC_MAX;
+    sumPill.textContent = '고정 ' + state.fixed.length + ' · 제외 ' + state.excluded.length;
+    renderGrid();
+  }
+  function toggleNumber(n) {
+    if (mode === 'fixed') {
+      if (state.fixed.indexOf(n) >= 0) {
+        state.fixed = state.fixed.filter(function (x) { return x !== n; });
+      } else {
+        if (state.fixed.length >= FIX_MAX) { toast('고정수는 최대 5개까지 지정할 수 있습니다'); return; }
+        state.excluded = state.excluded.filter(function (x) { return x !== n; });
+        state.fixed = uniqueSorted(state.fixed.concat(n));
+      }
+    } else {
+      if (state.excluded.indexOf(n) >= 0) {
+        state.excluded = state.excluded.filter(function (x) { return x !== n; });
+      } else {
+        if (state.excluded.length >= EXC_MAX) { toast('제외수는 최대 10개까지 지정할 수 있습니다'); return; }
+        state.fixed = state.fixed.filter(function (x) { return x !== n; });
+        state.excluded = uniqueSorted(state.excluded.concat(n));
+      }
+    }
+    syncUI();
+  }
+  function setMode(next) {
+    mode = next;
+    var btns = document.querySelectorAll('.mode-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-mode') === mode;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    modeHint.textContent = mode === 'fixed'
+      ? '고정수 모드입니다. 꼭 넣고 싶은 숫자를 최대 5개까지 눌러 주세요.'
+      : '제외수 모드입니다. 빼고 싶은 숫자를 최대 10개까지 눌러 주세요.';
+  }
+
+  /* ---- events ---- */
+  gridEl.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== gridEl && !el.dataset.n) el = el.parentNode;
+    if (el && el !== gridEl && el.dataset.n) toggleNumber(parseInt(el.dataset.n, 10));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.mode-btn'), function (btn) {
+    btn.addEventListener('click', function () { setMode(btn.getAttribute('data-mode')); });
+  });
+  $('btn-reset').addEventListener('click', function () {
+    if (!state.fixed.length && !state.excluded.length) { toast('해제할 숫자가 없습니다'); return; }
+    state.fixed = [];
+    state.excluded = [];
+    syncUI();
+    toast('고정수·제외수를 모두 해제했습니다');
+  });
+  btn1.addEventListener('click', function () { draw(1); });
+  btn5.addEventListener('click', function () { draw(5); });
+
+  /* ---- init ---- */
+  setMode('fixed');
+  syncUI();
+  renderEmpty();
+  renderRecent();
+})();
+</script>
+</body>
+</html>
