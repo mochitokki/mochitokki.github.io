@@ -23,6 +23,7 @@
 <meta name="twitter:description" content="D-day와 100일·1주년 기념일 계산, 내 디데이 저장까지 무료로.">
 
 <script type="application/ld+json">
+
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -38,6 +39,18 @@
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "KRW"
+      },
+      "dateModified": "2026-12-20",
+      "publisher": {
+        "@type": "Organization",
+        "name": "툴모아",
+        "url": "https://mochitokki.github.io/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "툴모아",
+        "url": "https://mochitokki.github.io/",
+        "inLanguage": "ko-KR"
       }
     },
     {
@@ -100,9 +113,27 @@
           }
         }
       ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "툴모아",
+          "item": "https://mochitokki.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "디데이(D-Day)·기념일 계산기 — 100일·1주년 자동 계산, 저장 가능",
+          "item": "https://mochitokki.github.io/dday.html"
+        }
+      ]
     }
   ]
 }
+
 </script>
 
 <style>
@@ -381,9 +412,43 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
         <div class="a"><p>링크 복사를 누르면 제목·기준일·목표일이 담긴 주소가 복사됩니다. 받는 사람이 그 링크를 열면 같은 디데이가 자동으로 채워집니다. 텍스트 복사로 날짜와 남은 일수를 글로 보낼 수도 있습니다.</p></div>
       </details>
 
+      <h2>이럴 때 씁니다 — 활용 사례</h2>
+      <ul>
+        <li><strong>시험·수능·자격증</strong> — 시험일을 목표일로 넣고 D-100·D-50·D-Day를 확인합니다. 원서 접수 마감일은 별도의 디데이로 저장해 두면 놓치지 않습니다.</li>
+        <li><strong>여행·행사</strong> — 출발일과 귀국일을 함께 저장하고, 항공·숙소 무료 취소 마감일도 목표일로 등록해 두면 유용합니다.</li>
+        <li><strong>기념일</strong> — 사귄 날·결혼기념일·입사일을 기준일로 넣으면 100일·200일·300일·500일·1000일과 1주년·2주년 날짜, 남은 일수를 한 번에 확인합니다.</li>
+        <li><strong>업무 마감</strong> — 프로젝트 납기, 계약 만료, 구독 갱신일을 저장하고 ‘링크 복사’로 팀원에게 공유합니다.</li>
+        <li><strong>D+n 세기</strong> — 목표일을 비워 두면 기준일부터 오늘까지 며칠째인지(D+○) 계산해 줄 수 있습니다. 습관 기록·금연·운동 시작일 확인에 쓸 수 있습니다.</li>
+      </ul>
+
+      <h2>날짜를 세다 틀리는 이유</h2>
+      <ul>
+        <li><strong>첫날 포함 여부</strong> — 기념일로 쓰는 100일은 시작일을 1일째로 세어 기준일 + 99일입니다. “100일 뒤”(기준일 + 100일)와 하루 차이가 납니다.</li>
+        <li><strong>윤년</strong> — 1년을 365일로만 계산하면 윤년(366일)이 낀 기간에서 하루가 어긋납니다. 2월 29일이 기준일이면 해당 연도에 2월 29일이 없을 때 2월 28일로 계산합니다.</li>
+        <li><strong>월말</strong> — 31일이 없는 달(4·6·9·11월, 2월)에서 한 달을 더할 때는 그 달의 마지막 날로 맞춥니다.</li>
+        <li><strong>시간대</strong> — 해외 시간대에서 계산하면 하루가 다르게 보일 수 있습니다. 이 계산기는 날짜만 비교하므로 시각의 영향을 받지 않습니다.</li>
+      </ul>
+
+      <h2>저장과 공유</h2>
+      <p>‘디데이 저장’은 브라우저의 로컬 저장소(localStorage)에 이름·기준일·목표일만 기록하며 최대 30개까지 저장됩니다. 서버로 전송되지 않으므로 다른 기기와 자동 동기화되지는 않습니다. ‘링크 복사’로 만든 주소를 메신저나 메모에 보내 두면 다른 기기에서도 같은 디데이를 열 수 있고, ‘텍스트 복사’로 날짜와 남은 일수를 글로 보낼 수도 있습니다. 시크릿 모드에서는 창을 닫을 때 저장 내용이 사라질 수 있습니다.</p>
+
+      <h2>함께 읽으면 좋은 가이드</h2>
+      <ul>
+        <li><a href="guides/dday-anniversary.html">디데이·100일·1주년 계산법: 첫날 포함 관행과 날짜 계산</a></li>
+        <li><a href="guides/lotto-645-probability.html">로또 6/45 당첨 확률·세금 총정리</a></li>
+        <li><a href="guides.html">툴모아 가이드 전체 보기</a></li>
+      </ul>
+
+      <h2>함께 쓰면 좋은 도구</h2>
+      <ul>
+        <li><a href="lotto.html">로또번호 뽑기·자동 생성기</a></li>
+        <li><a href="roulette.html">점심 메뉴 룰렛·사다리타기</a></li>
+        <li><a href="index.html">글자수·주휴수당 등 다른 무료 도구</a></li>
+      </ul>
+
       <h2>개인정보 처리 안내</h2>
       <p>날짜 계산은 브라우저 안에서만 실행됩니다. 저장한 디데이는 사용자의 브라우저 로컬 저장소에만 남고 서버로 전송되지 않습니다. 광고가 게재될 경우 Google과 그 파트너가 쿠키를 사용할 수 있습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</p>
-      <p style="font-size:13px;margin-top:24px">최종 업데이트: 2026년 12월 8일</p>
+      <p style="font-size:13px;margin-top:24px">최종 업데이트: 2026년 12월 20일</p>
     </section>
   </div>
 </main>
@@ -403,6 +468,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <a href="dday.html">디데이 계산기</a>
       <a href="emoji.html">이모지 복사기</a>
       <a href="resume.html">이력서 양식</a>
+      <a href="guides.html">가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="contact.html">문의</a>
+      <a href="terms.html">이용약관</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
   </div>

@@ -23,6 +23,7 @@
 <meta name="twitter:description" content="퇴직금과 실업급여를 2026년 기준으로 간편하게 계산.">
 
 <script type="application/ld+json">
+
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -38,6 +39,18 @@
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "KRW"
+      },
+      "dateModified": "2026-12-20",
+      "publisher": {
+        "@type": "Organization",
+        "name": "툴모아",
+        "url": "https://mochitokki.github.io/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "툴모아",
+        "url": "https://mochitokki.github.io/",
+        "inLanguage": "ko-KR"
       }
     },
     {
@@ -108,9 +121,27 @@
           }
         }
       ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "툴모아",
+          "item": "https://mochitokki.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "퇴직금·실업급여 계산기 (2026년 기준, 1일 상한 68,100원)",
+          "item": "https://mochitokki.github.io/severance.html"
+        }
+      ]
     }
   ]
 }
+
 </script>
 
 <style>
@@ -519,9 +550,40 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
         <div class="a"><p>퇴직 당시 나이와 고용보험 피보험기간에 따라 120일에서 270일까지입니다. 50세 미만은 120일·150일·180일·210일·240일, 50세 이상 또는 장애인은 120일·180일·210일·240일·270일로 가입기간이 길수록 늘어납니다.</p></div>
       </details>
 
+      <h2>계산 예시로 보기</h2>
+      <h3>① 퇴직금 — 2022년 1월 1일 입사, 2025년 12월 31일 퇴사</h3>
+      <p>재직일수는 1,461일(약 4년), 퇴직 전 3개월(10월 1일~12월 31일, 92일) 급여 합계가 900만 원이라면 1일 평균임금은 9,000,000 ÷ 92 ≒ 97,826원입니다. 여기에 30일을 곱하고 재직일수 ÷ 365를 곱하면 <strong>약 1,174만 원</strong>의 퇴직금이 나옵니다. 연간 상여금 300만 원을 받았다면 3/12인 750,000원을 3개월 임금에 더해 평균임금을 다시 계산합니다(약 1,273만 원).</p>
+      <h3>② 실업급여 — 30세, 고용보험 5년, 월 평균급여 300만 원</h3>
+      <p>1일 평균임금 100,000원의 60%는 60,000원이지만 하한액 66,048원보다 적으므로 하한액을 받습니다. 50세 미만·5~10년 가입의 소정급여일수 210일을 곱하면 총 <strong>13,870,080원</strong>입니다.</p>
+      <h3>③ 실업급여 — 52세, 고용보험 12년, 월 평균급여 500만 원</h3>
+      <p>60%가 약 100,000원으로 상한액을 넘으므로 상한액 68,100원을 받습니다. 50세 이상·10년 이상 가입은 270일이므로 총 <strong>18,387,000원</strong>입니다. 2026년에는 상·하한 차이가 하루 2,052원뿐이라 월급보다 받는 일수가 총액을 좌우합니다.</p>
+
+      <h2>퇴사 전에 챙기면 좋은 것</h2>
+      <ul>
+        <li><strong>이직확인서</strong> — 회사가 고용센터에 제출해야 실업급여 심사가 진행됩니다. 고용24에서 제출 여부를 확인하세요.</li>
+        <li><strong>퇴직금 IRP(개인형 퇴직연금) 계좌</strong> — 퇴직금을 받을 때 IRP로 이체하면 퇴직소득세가 과세이연될 수 있습니다. 은행·증권사에서 계좌를 만들어 두면 좋습니다.</li>
+        <li><strong>실업급여 신청 기한</strong> — 퇴직 다음 날부터 12개월 안에 신청·수급해야 합니다. 신청 후 7일의 대기기간이 있고, 워크넷 구직등록과 재취업 활동(실업인정 신청)이 필요합니다.</li>
+        <li><strong>조기재취업수당</strong> — 실업급여를 받던 중 빨리 재취업하면 남은 급여일수의 일정 비율을 상여로 받을 수 있습니다. 조건은 고용센터에 문의하세요.</li>
+        <li><strong>4대보험 상실 확인</strong> — 건강보험 자격 상실·국민연금 가입 이력은 4대사회보험 정보연계센터에서 확인할 수 있습니다.</li>
+      </ul>
+
+      <h2>함께 읽으면 좋은 가이드</h2>
+      <ul>
+        <li><a href="guides/severance-unemployment-2026.html">2026년 퇴직금·실업급여 계산법과 수급 조건 총정리</a></li>
+        <li><a href="guides/minimum-wage-2026-holiday-pay.html">2026년 최저임금·주휴수당·알바 월급 계산 총정리</a></li>
+        <li><a href="guides/freelancer-3-3-withholding.html">프리랜서 3.3% 원천징수와 종합소득세</a></li>
+      </ul>
+
+      <h2>함께 쓰면 좋은 도구</h2>
+      <ul>
+        <li><a href="salary.html">3.3% 실수령액·4대보험 비교 계산기</a></li>
+        <li><a href="index.html#pay">알바 주휴수당·실수령액 계산기</a></li>
+        <li><a href="dday.html">디데이·기념일 계산기</a> — 신청 기한 확인</li>
+      </ul>
+
       <h2>개인정보 처리 안내</h2>
       <p>모든 계산은 브라우저 안에서만 실행되며, 입력한 날짜와 급여는 서버로 전송되거나 저장되지 않습니다. 새로고침하면 입력값은 사라집니다. 광고가 게재될 경우 Google과 그 파트너가 쿠키를 사용할 수 있습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</p>
-      <p style="font-size:13px;margin-top:24px">최종 업데이트: 2026년 12월 8일 · 계산 기준: 고용보험법 시행령 제68조(기초일액 상한 113,500원), 2026년 최저임금 10,320원, 고용보험법 별표 1</p>
+      <p style="font-size:13px;margin-top:24px">최종 업데이트: 2026년 12월 20일 · 계산 기준: 고용보험법 시행령 제68조(기초일액 상한 113,500원), 2026년 최저임금 10,320원, 고용보험법 별표 1</p>
     </section>
   </div>
 </main>
@@ -541,6 +603,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <a href="dday.html">디데이 계산기</a>
       <a href="emoji.html">이모지 복사기</a>
       <a href="resume.html">이력서 양식</a>
+      <a href="guides.html">가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="contact.html">문의</a>
+      <a href="terms.html">이용약관</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
   </div>

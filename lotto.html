@@ -23,6 +23,7 @@
 <meta name="twitter:description" content="1게임·5게임 무작위 뽑기, 고정수·제외수 지정, 번호 복사까지 무료로.">
 
 <script type="application/ld+json">
+
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -34,7 +35,23 @@
       "operatingSystem": "Any",
       "inLanguage": "ko-KR",
       "description": "로또 6/45 번호를 1게임 또는 5게임 무작위로 뽑는 무료 웹 도구입니다. 고정수 최대 5개, 제외수 최대 10개를 지정할 수 있고 뽑은 번호를 복사할 수 있으며, 모든 계산은 브라우저 안에서만 실행됩니다.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "dateModified": "2026-12-20",
+      "publisher": {
+        "@type": "Organization",
+        "name": "툴모아",
+        "url": "https://mochitokki.github.io/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "툴모아",
+        "url": "https://mochitokki.github.io/",
+        "inLanguage": "ko-KR"
+      }
     },
     {
       "@type": "FAQPage",
@@ -92,12 +109,23 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "툴모아", "item": "https://mochitokki.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "로또번호 뽑기", "item": "https://mochitokki.github.io/lotto.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "툴모아",
+          "item": "https://mochitokki.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "로또번호 뽑기",
+          "item": "https://mochitokki.github.io/lotto.html"
+        }
       ]
     }
   ]
 }
+
 </script>
 
 <style>
@@ -501,7 +529,7 @@ tr:last-child td{border-bottom:0}
           </tbody>
         </table>
       </div>
-      <p>1등 확률 1/8,145,060은 45개 중 6개를 고르는 조합의 수 <code>45C6</code>과 같습니다. 5등(3개 일치)도 45게임 중 1게임꼴이라, 5게임을 사면 3개 이상 맞힐 확률이 약 10.6%입니다. 어떤 번호를 뽑아도 이 확률은 달라지지 않습니다.</p>
+      <p>1등 확률 1/8,145,060은 45개 중 6개를 고르는 조합의 수 <code>45C6</code>과 같습니다. 5등(3개 일치)도 45게임 중 1게임꼴이라, 5게임을 사면 3개 이상 맞힐 확률이 약 11.4%입니다. 어떤 번호를 뽑아도 이 확률은 달라지지 않습니다.</p>
 
       <h2>번호 색상은 왜 다를까요?</h2>
       <p>동행복권 로또 6/45는 번호대마다 공 색을 구분합니다. 이 페이지도 같은 색을 써서 번호대를 한눈에 알아볼 수 있게 했습니다.</p>
@@ -566,11 +594,36 @@ tr:last-child td{border-bottom:0}
         <div class="a"><p>한 게임 안에서는 같은 번호가 두 번 나오지 않습니다. 다만 5게임을 뽑을 때 게임끼리 번호가 겹치거나 조합이 같아질 수는 있습니다. 실제 로또도 게임 간 중복을 막지 않습니다.</p></div>
       </details>
 
+      <h2>번호 고르기, 흔한 오해 4가지</h2>
+      <ul>
+        <li><strong>“최근에 안 나온 번호가 곧 나온다”</strong> — 매 회차 추첨은 서로 독립적입니다. 지난 회차의 결과가 다음 회차 확률에 영향을 주지 않습니다.</li>
+        <li><strong>“홀짝·고저 비율을 맞추면 유리하다”</strong> — 특정 비율의 조합이 더 자주 나오는 것은 조합 수가 많기 때문이지, 그 비율이 뽑힐 확률이 더 높은 것이 아닙니다. 모든 조합의 확률은 같습니다.</li>
+        <li><strong>“사람들이 많이 고르는 번호를 피하면 1등 금액이 크다”</strong> — 당첨 확률은 변하지 않지만, 인기 조합(생일 번호 등)이 당첨되면 함께 맞힌 사람이 많아 나눠 갖는 금액이 적어질 수 있습니다. 이 기능의 고정수·제외수는 이런 취향을 반영하는 용도입니다.</li>
+        <li><strong>“여러 게임을 사면 확률이 몇 배가 된다”</strong> — 5게임을 사면 3개 이상 맞힐 확률은 약 11.4%로 오르지만, 1등 확률은 5/8,145,060에 그칩니다. 게임 수만큼 비용도 늘어납니다.</li>
+      </ul>
+
+      <h2>기대값으로 보는 복권</h2>
+      <p>로또 판매액의 약 절반은 당첨금 재원으로 쓰입니다. 1게임 1,000원을 넣었을 때 통계적으로 기대되는 환수 금액은 평균 500원 안팎이고, 세금까지 고려하면 실제 기대 환수율은 더 낮습니다. 로또는 적은 돈으로 즐기는 오락이자 공익 기금 마련 제도라는 점을 기억하고, 매주 쓰는 금액을 미리 정해 두는 것이 좋습니다. 도박으로 인한 문제가 걱정된다면 한국도박문제예방치유원 1336에서 24시간 무료 상담을 받을 수 있습니다.</p>
+
+      <h2>함께 읽으면 좋은 가이드</h2>
+      <ul>
+        <li><a href="guides/lotto-645-probability.html">로또 6/45 당첨 확률·당첨금·세금 총정리</a> — 등수별 확률 계산과 세금 예시</li>
+        <li><a href="guides/dday-anniversary.html">디데이·100일·1주년 계산법</a> — 추첨일·기념일 날짜 계산</li>
+        <li><a href="guides.html">툴모아 가이드 전체 보기</a></li>
+      </ul>
+
+      <h2>함께 쓰면 좋은 도구</h2>
+      <ul>
+        <li><a href="roulette.html">점심 메뉴 룰렛·사다리타기</a> — 같은 무작위 도구로 메뉴·당번 정하기</li>
+        <li><a href="dday.html">디데이·기념일 계산기</a> — 토요일 추첨일까지 남은 날 확인</li>
+        <li><a href="index.html">글자수·주휴수당 등 다른 무료 도구</a></li>
+      </ul>
+
       <h2>개인정보 처리 안내</h2>
       <p>이 페이지의 모든 뽑기는 사용자의 브라우저 안에서만 실행됩니다. 지정한 고정수·제외수와 뽑은 번호는 서버로 전송되거나 저장되지 않으며, 새로고침하면 모두 사라집니다. 회원가입이나 로그인도 필요하지 않습니다.</p>
       <p>사이트에 Google AdSense 광고가 게재될 경우, Google과 그 파트너는 광고 제공을 위해 쿠키를 사용할 수 있습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
 
-      <p style="font-size:13px;margin-top:24px">최종 업데이트: 2026년 12월 8일 · 확률은 로또 6/45 조합 수(45C6 = 8,145,060) 기준으로 계산했습니다.</p>
+      <p style="font-size:13px;margin-top:24px">최종 업데이트: 2026년 12월 20일 · 확률은 로또 6/45 조합 수(45C6 = 8,145,060) 기준으로 계산했습니다.</p>
     </section>
 
     <!-- Google AdSense Slot : 하단 (푸터 위 · 반응형) -->
@@ -593,6 +646,10 @@ tr:last-child td{border-bottom:0}
       <a href="dday.html">디데이 계산기</a>
       <a href="emoji.html">이모지 복사기</a>
       <a href="resume.html">이력서 양식</a>
+      <a href="guides.html">가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="contact.html">문의</a>
+      <a href="terms.html">이용약관</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
   </div>
