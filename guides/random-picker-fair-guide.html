@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4700665288842337" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제비뽑기·사다리타기·룰렛 추첨을 공정하게 쓰는 법: 순서와 확률의 원리 | 툴모아</title>
+<meta name="description" content="룰렛·사다리타기·제비뽑기로 당번이나 발표 순서를 정할 때 결과가 한쪽으로 쏠리지 않게 하는 방법과 원리, 인원·항목별 확률(1/n, 1/n!), 다시 뽑기 규칙, 공정성 체크리스트를 정리했습니다.">
+<meta name="keywords" content="제비뽑기, 사다리타기 원리, 룰렛 추첨, 당번 정하기, 발표 순서 추첨, 무작위 추첨 공정성, 난수, 온라인 추첨">
+<meta name="author" content="툴모아 편집팀">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://mochitokki.github.io/guides/random-picker-fair-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="툴모아">
+<meta property="og:title" content="제비뽑기·사다리타기·룰렛, 공정하게 쓰는 법과 원리 | 툴모아">
+<meta property="og:description" content="룰렛·사다리타기·제비뽑기로 당번이나 발표 순서를 정할 때 결과가 한쪽으로 쏠리지 않게 하는 방법과 원리, 인원·항목별 확률(1/n, 1/n!), 다시 뽑기 규칙, 공정성 체크리스트를 정리했습니다.">
+<meta property="og:url" content="https://mochitokki.github.io/guides/random-picker-fair-guide.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="제비뽑기·사다리타기·룰렛, 공정하게 쓰는 법과 원리 | 툴모아">
+<meta name="twitter:description" content="룰렛·사다리타기·제비뽑기로 당번이나 발표 순서를 정할 때 결과가 한쪽으로 쏠리지 않게 하는 방법과 원리, 인원·항목별 확률(1/n, 1/n!), 다시 뽑기 규칙, 공정성 체크리스트를 정리했습니다.">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "제비뽑기·사다리타기·룰렛, 공정하게 쓰는 법과 원리",
+      "description": "룰렛·사다리타기·제비뽑기로 당번이나 발표 순서를 정할 때 결과가 한쪽으로 쏠리지 않게 하는 방법과 원리, 인원·항목별 확률(1/n, 1/n!), 다시 뽑기 규칙, 공정성 체크리스트를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Organization",
+        "name": "툴모아 편집팀",
+        "url": "https://mochitokki.github.io/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "툴모아",
+        "url": "https://mochitokki.github.io/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mochitokki.github.io/guides/random-picker-fair-guide.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "툴모아",
+          "item": "https://mochitokki.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://mochitokki.github.io/guides.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "제비뽑기·사다리타기·룰렛, 공정하게 쓰는 법과 원리",
+          "item": "https://mochitokki.github.io/guides/random-picker-fair-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "룰렛 항목이 2개면 왜 번갈아 나오는 것처럼 느껴지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "항목이 2개면 한 칸이 차지하는 각도가 180도라, 결과가 둘 중 하나로만 떨어지기 때문에 패턴이 보이는 것처럼 느껴질 수 있습니다. 확률은 각각 50%로 같고, 항목을 5개 이상으로 늘리면 체감상 덜 쏠려 보입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사다리타기에서 같은 결과가 두 번 나올 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 참가자와 결과가 하나씩 정확히 짝지어지도록 만들어지므로 서로 다른 참가자가 같은 결과에 도착하지 않습니다. 대신 참가자 수와 결과 수가 같아야 하며, 최대 8명까지 지원합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인원이 8명보다 많으면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사다리타기는 최대 8명까지 지원합니다. 9명 이상이면 참가자를 나눠 여러 번 사다리를 만들거나, 룰렛에 이름을 넣어 한 명씩 뽑는 방법을 쓰세요. 룰렛은 2~16개 항목까지 돌릴 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "제비뽑기와 사다리타기 중 뭐가 더 공정한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이론적으로는 둘 다 참가자마다 결과가 하나씩 배정되는 무작위 추첨이라 공평합니다. 다만 종이 제비뽑기는 접은 종이의 크기나 뽑는 순서 같은 물리적 요인이 개입할 수 있고, 사다리타기·룰렛은 난수로 배치를 만들어 이런 요인을 줄입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "추첨 결과를 저장하거나 공유할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "룰렛과 사다리타기 결과는 화면에 표시되며 서버로 전송되지 않습니다. 결과를 남기려면 화면을 캡처하거나 화면 공유로 함께 보세요. 페이지를 새로고침하면 추첨 결과는 사라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "팀을 짝수로 나눌 때는 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "참가자 이름을 전부 넣고 결과 칸에 팀 이름(A팀·B팀)을 같은 수만큼 채운 뒤 사다리타기를 돌립니다. 각 팀에 해당하는 인원수를 정확히 맞추려면 결과 칸에 팀 이름을 그 인원수만큼 반복해 넣으면 됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3.2"></rect><path d="M8 8.2h8M8 12.2h2M12.4 12.2h2M16.8 12.2h.01M8 16.2h2M12.4 16.2h2M16.8 16.2h.01"></path></svg></span>
+      <span class="brand-name">툴모아</span>
+    </a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="../index.html">도구</a>
+      <a href="../guides.html" aria-current="page">가이드</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow">
+  <nav class="crumb" aria-label="현재 위치">
+    <a href="../index.html">툴모아</a> › <a href="../guides.html">가이드</a> › <span aria-current="page">제비뽑기·사다리타기·룰렛, 공정하게 쓰는 법과 원리</span>
+  </nav>
+
+  <article class="doc">
+    <p class="eyebrow">가이드 · 생활·계산</p>
+    <h1>제비뽑기·사다리타기·룰렛, 공정하게 쓰는 법과 원리</h1>
+    <p class="article-meta">툴모아 편집팀 · 최초 발행 2026년 12월 23일 · 최종 수정 2026년 12월 23일 · 읽는 시간 약 5분</p>
+<p class="lead">점심 메뉴, 발표 순서, 청소 당번, 팀 나누기처럼 “아무도 억울하지 않은 한 명”을 정해야 할 때 룰렛과 사다리타기, 제비뽑기를 씁니다. 하지만 다시 뽑기 규칙을 정하지 않거나 인원과 결과 수를 맞추지 않으면 공정성 시비가 생깁니다. 이 글에서는 세 도구의 차이, 확률 계산, 사다리타기가 겹치지 않는 이유, 공정한 추첨을 위한 체크리스트를 정리합니다.</p>
+
+<h2>1. 룰렛·사다리타기·제비뽑기, 언제 무엇을 쓰나</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>방법</th><th>정하는 것</th><th>인원·항목</th><th>어울리는 상황</th></tr></thead>
+<tbody>
+<tr><td>돌림판 룰렛</td><td>1개만 뽑기</td><td>2~16개 항목</td><td>점심 메뉴, 오늘의 당번 한 명, 경품 1개</td></tr>
+<tr><td>사다리타기</td><td>참가자 ↔ 결과 짝짓기</td><td>참가자·결과 같은 수(최대 8명)</td><td>팀 나누기, 자리 배정, 역할 분담</td></tr>
+<tr><td>제비뽑기(종이)</td><td>순서 또는 한 명 뽑기</td><td>인원수만큼 종이</td><td>인터넷이 없을 때, 오프라인 모임</td></tr>
+</tbody>
+</table>
+</div>
+<p>룰렛은 항목 중 하나만 고르고, 사다리타기는 참가자마다 서로 다른 결과를 하나씩 짝지어 줍니다. “누가 무엇을 맡을지”까지 한 번에 정하려면 사다리타기, “하나만 고르면 될 때”는 룰렛이 빠릅니다.</p>
+
+<h2>2. 확률로 보면 얼마나 공평한가</h2>
+<p>룰렛에 항목이 n개 있고 칸의 크기가 모두 같으면, 한 항목이 선택될 확률은 1/n입니다. 4개면 25%, 8개면 12.5%입니다.</p>
+<div class="formula">룰렛 한 칸의 확률 = 1 ÷ 항목 수 &nbsp;·&nbsp; 사다리 특정 짝의 확률 = 1 ÷ 참가자 수</div>
+<p>사다리타기는 참가자가 4명이고 결과도 4개면, 특정 사람이 특정 결과에 도착할 확률은 1/4(25%)입니다. 참가자 4명의 결과를 모두 나열하는 순서는 4! = 24가지이고, 각 순서가 나올 확률은 1/24(약 4.17%)입니다. “누가 1등 당번이 될지”만 궁금하다면 확률은 1/n이지만, “전체 순서”까지 정한다면 경우의 수가 n!로 늘어납니다.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>참가자</th><th>특정 사람이 특정 결과를 받을 확률</th><th>전체 순서의 경우의 수(n!)</th><th>전체 순서 하나의 확률</th></tr></thead>
+<tbody>
+<tr><td>2명</td><td>1/2 (50%)</td><td>2</td><td>50%</td></tr>
+<tr><td>3명</td><td>1/3 (33.3%)</td><td>6</td><td>16.7%</td></tr>
+<tr><td>4명</td><td>1/4 (25%)</td><td>24</td><td>4.17%</td></tr>
+<tr><td>6명</td><td>1/6 (16.7%)</td><td>720</td><td>0.14%</td></tr>
+<tr><td>8명</td><td>1/8 (12.5%)</td><td>40,320</td><td>0.0025%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>3. 사다리타기가 겹치지 않는 이유</h2>
+<p>사다리타기는 세로줄 n개에 가로줄을 무작위로 놓고, 참가자는 세로줄을 따라 내려가다 가로줄을 만나면 옆 줄로 옮겨 가는 구조입니다.</p>
+<ul>
+<li>가로줄은 같은 높이에서 서로 이웃하지 않게 놓습니다. 두 가로줄이 붙어 있으면 같은 사람이 그 자리에서 두 번 갈아타 결과가 꼬이기 때문입니다.</li>
+<li>각 참가자는 반드시 하나의 끝점에 도착하고, 서로 다른 참가자가 같은 결과에 도착하지 않습니다. 즉 참가자와 결과는 일대일로 짝지어집니다.</li>
+<li>그래서 참가자 수와 결과 수가 같아야 사다리를 만들 수 있습니다. 수가 다르면 누군가는 결과를 두 개 받거나 못 받게 됩니다.</li>
+<li>결과를 다시 뽑으면 가로줄 배치가 새로 만들어지므로, 마음에 들지 않는다고 같은 배치를 다시 돌리는 것은 ‘다시 뽑기’ 규칙을 미리 정해 두지 않으면 공정성 시비가 됩니다.</li>
+</ul>
+
+<h2>4. 룰렛의 회전과 난수</h2>
+<p>온라인 룰렛은 회전 시작 각도에 난수로 정한 회전량을 더해 감속시키고, 멈춘 각도에서 12시 방향 포인터가 속한 칸을 계산합니다. 결과를 미리 정해 두는 방식이 아니라, 회전이 끝난 뒤 어느 칸에 멈췄는지로 결과가 정해집니다.</p>
+<p>브라우저의 난수는 사람이 눈으로 예측하기 어렵지만, <strong>완벽한 물리적 추첨과 똑같다고 보기는 어렵습니다.</strong> 중요한 결정(예: 계약·경품 지급)이라면 추첨 장면을 화면 녹화하거나 참가자 앞에서 함께 돌리는 등, 결과를 모두가 확인할 수 있는 방식이 안전합니다.</p>
+
+<h2>5. 다시 뽑기 전에 정해 둘 것</h2>
+<ul>
+<li><strong>재추첨 허용 여부</strong> — “마음에 안 들면 다시 돌릴 수 있다”고 하면 마음에 들 때까지 돌리는 것과 같아 공정성이 깨집니다. 시작 전에 “한 번만 돌린다”고 정하세요.</li>
+<li><strong>기권·제외 규칙</strong> — 이미 한 번 걸린 사람은 빼는지, 다음 순서에서 다시 넣는지 미리 정합니다.</li>
+<li><strong>항목·결과 순서 섞기</strong> — 사다리타기에서 결과 칸을 항상 같은 순서로 두면 사람들이 위치로 예측할 수 있으니, 결과 순서도 미리 섞거나 참가자가 보지 못하게 정합니다.</li>
+<li><strong>결과 기록</strong> — 누가 뽑았는지 화면 공유나 사진으로 남겨 두면 나중에 말이 바뀌지 않습니다.</li>
+</ul>
+
+<h2>6. 공정한 추첨 체크리스트</h2>
+<ul>
+<li>참가자 수와 결과 수가 같은가?</li>
+<li>항목마다 칸 크기·확률이 같은가? (룰렛 항목을 일부러 크게/작게 하지 않았는가)</li>
+<li>추첨 전에 규칙(한 번만, 재추첨 없음)을 말로 확인했는가?</li>
+<li>참가자 명단에 빠진 사람이나 중복된 이름이 없는가?</li>
+<li>결과를 정하는 사람이 참가자 중 한 명이라도, 추첨 화면을 모두가 볼 수 있는가?</li>
+<li>결과를 말로만 전하지 않고 화면·사진으로 남겼는가?</li>
+</ul>
+
+<h2>7. 자주 묻는 질문</h2>
+<details class="faq">
+<summary>룰렛 항목이 2개면 왜 번갈아 나오는 것처럼 느껴지나요?</summary>
+<div class="a"><p>항목이 2개면 한 칸이 차지하는 각도가 180도라, 결과가 둘 중 하나로만 떨어지기 때문에 패턴이 보이는 것처럼 느껴질 수 있습니다. 확률은 각각 50%로 같고, 항목을 5개 이상으로 늘리면 체감상 덜 쏠려 보입니다.</p></div>
+</details>
+<details class="faq">
+<summary>사다리타기에서 같은 결과가 두 번 나올 수 있나요?</summary>
+<div class="a"><p>아니요. 참가자와 결과가 하나씩 정확히 짝지어지도록 만들어지므로 서로 다른 참가자가 같은 결과에 도착하지 않습니다. 대신 참가자 수와 결과 수가 같아야 하며, 최대 8명까지 지원합니다.</p></div>
+</details>
+<details class="faq">
+<summary>인원이 8명보다 많으면 어떻게 하나요?</summary>
+<div class="a"><p>사다리타기는 최대 8명까지 지원합니다. 9명 이상이면 참가자를 나눠 여러 번 사다리를 만들거나, 룰렛에 이름을 넣어 한 명씩 뽑는 방법을 쓰세요. 룰렛은 2~16개 항목까지 돌릴 수 있습니다.</p></div>
+</details>
+<details class="faq">
+<summary>제비뽑기와 사다리타기 중 뭐가 더 공정한가요?</summary>
+<div class="a"><p>이론적으로는 둘 다 참가자마다 결과가 하나씩 배정되는 무작위 추첨이라 공평합니다. 다만 종이 제비뽑기는 접은 종이의 크기나 뽑는 순서 같은 물리적 요인이 개입할 수 있고, 사다리타기·룰렛은 난수로 배치를 만들어 이런 요인을 줄입니다.</p></div>
+</details>
+<details class="faq">
+<summary>추첨 결과를 저장하거나 공유할 수 있나요?</summary>
+<div class="a"><p>룰렛과 사다리타기 결과는 화면에 표시되며 서버로 전송되지 않습니다. 결과를 남기려면 화면을 캡처하거나 화면 공유로 함께 보세요. 페이지를 새로고침하면 추첨 결과는 사라집니다.</p></div>
+</details>
+<details class="faq">
+<summary>팀을 짝수로 나눌 때는 어떻게 하나요?</summary>
+<div class="a"><p>참가자 이름을 전부 넣고 결과 칸에 팀 이름(A팀·B팀)을 같은 수만큼 채운 뒤 사다리타기를 돌립니다. 각 팀에 해당하는 인원수를 정확히 맞추려면 결과 칸에 팀 이름을 그 인원수만큼 반복해 넣으면 됩니다.</p></div>
+</details>
+
+<div class="cta">
+<p><strong>점심 메뉴부터 당번·팀 나누기까지</strong>메뉴 프리셋 6종과 최대 8명 사다리타기를 무료로 쓸 수 있습니다.</p>
+<a class="btn" href="../roulette.html">점심 메뉴 룰렛·사다리타기 →</a>
+</div>
+
+<h2>함께 읽으면 좋은 가이드</h2>
+<ul>
+<li><a href="lotto-645-probability.html">로또 6/45 당첨 확률·당첨금·세금 총정리</a> — 조합과 확률 계산법</li>
+<li><a href="dday-anniversary.html">디데이·100일·1주년 계산법: 첫날 포함 관행과 날짜 계산</a></li>
+<li><a href="../guides.html">툴모아 가이드 전체 보기</a></li>
+</ul>
+
+<h2>관련 도구</h2>
+<ul>
+<li><a href="../roulette.html">점심 메뉴 룰렛·사다리타기</a></li>
+<li><a href="../lotto.html">로또번호 뽑기·자동 생성기</a></li>
+<li><a href="../dday.html">디데이·기념일 계산기</a></li>
+</ul>
+<p style="font-size:13px;margin-top:22px">참고: 순열 경우의 수 n! = n × (n−1) × … × 1. 온라인 추첨의 공정성은 추첨 규칙을 미리 정하고 결과를 공개하는 데서 나옵니다. 최종 기준일: 2026년 12월 23일.</p>
+    <div class="cta" style="margin-top:26px">
+      <p><strong>가이드가 길었다면, 이 도구로 바로 확인하세요</strong>점심 메뉴 룰렛·사다리타기에서 같은 기준으로 계산해 볼 수 있습니다.</p>
+      <a class="btn" href="../roulette.html">점심 메뉴 룰렛·사다리타기 →</a>
+    </div>
+    <p style="font-size:13px;margin-top:18px">이 글은 <a href="../about.html">툴모아 편집팀</a>이 작성했습니다. 오류 제보나 개선 제안은 <a href="../contact.html">문의 페이지</a>로 알려 주세요. · <a href="../guides.html">가이드 전체 보기</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../terms.html">이용약관</a></p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-top">
+      <p style="margin:0">© 2026 툴모아 · 무료 생활 계산 도구</p>
+      <nav aria-label="바닥글 도구 링크">
+        <a href="../index.html">글자수 계산기</a>
+        <a href="../index.html#insta">인스타 줄바꿈</a>
+        <a href="../index.html#pay">주휴수당 계산기</a>
+        <a href="../image-resize.html">이미지 변환기</a>
+        <a href="../lotto.html">로또번호 뽑기</a>
+        <a href="../salary.html">3.3% 실수령액</a>
+        <a href="../severance.html">퇴직금·실업급여</a>
+        <a href="../roulette.html">점심 메뉴 룰렛</a>
+        <a href="../dday.html">디데이 계산기</a>
+        <a href="../emoji.html">이모지 복사기</a>
+        <a href="../resume.html">이력서 양식</a>
+      </nav>
+    </div>
+    <nav aria-label="사이트 안내">
+      <a href="../guides.html">가이드</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../contact.html">문의</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="foot-about">툴모아는 회원가입·설치 없이 브라우저에서 바로 쓰는 무료 생활 계산·변환 도구 모음입니다. 입력한 값은 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+</body>
+</html>
