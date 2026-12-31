@@ -111,7 +111,7 @@
           "name": "시급을 월급으로 바꿀 때 주휴수당은 어떻게 반영되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "시급 기준을 고르면 하루 근무시간과 주 근무일수를 입력하게 되고, 1개월 평균 4.345주를 곱해 월 소득을 구합니다. 주 15시간 이상이면서 주휴수당을 받는 조건이면 '주휴수당 포함'을 체크하세요. 주휴시간 (주 근무시간÷40)×8시간이 월 소득에 더해집니다."
+            "text": "시급 기준을 고르면 하루 근무시간과 주 근무일수를 입력하게 되고, (주 근무시간 + 주휴시간) × 4.345를 반올림한 월 환산시간에 시급을 곱해 월 소득을 구합니다. 주 15시간 이상이면서 주휴수당을 받는 조건이면 '주휴수당 포함'을 체크하세요. 주휴시간 (주 근무시간÷40)×8시간이 월 소득에 더해집니다."
           }
         },
         {
@@ -387,6 +387,16 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
         <label class="check"><input type="checkbox" id="chk-holiday"> 주휴수당 포함 (주 15시간 이상)</label>
       </div>
 
+      <div class="field" id="emp-field" style="margin-top:12px">
+        <label id="emp-label">고용보험 가입 여부</label>
+        <div class="radios" role="radiogroup" aria-labelledby="emp-label">
+          <label class="radio"><input type="radio" name="emp" value="auto" checked> 자동 판정</label>
+          <label class="radio"><input type="radio" name="emp" value="yes"> 가입 (공제)</label>
+          <label class="radio"><input type="radio" name="emp" value="no"> 미가입 (제외)</label>
+        </div>
+        <p class="hint" id="emp-hint">자동 판정: 2026년은 주 15시간 미만(월 60시간 미만)이면 미가입, 2027년은 월 보수 80만 원 미만이면 미가입으로 계산합니다. 같은 사업장에서 3개월 이상 계속근로·일용근로자·보수 합산 신청은 80만 원 미만이어도 가입될 수 있어 직접 바꿀 수 있습니다.</p>
+      </div>
+
       <div id="pay-warn" class="warn" aria-live="polite" hidden></div>
 
       <div class="cmp">
@@ -433,6 +443,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
         <li><strong>급여 기준</strong>에서 시급·일급·월급·연봉 중 받는 형태를 고릅니다.</li>
         <li>금액을 입력합니다. 시급이면 하루 근무시간과 주 근무일수를, 일급이면 월 근무일수를 함께 넣으세요.</li>
         <li>주 15시간 이상 일하고 주휴수당을 받는다면 <strong>주휴수당 포함</strong>을 체크합니다.</li>
+        <li>4대보험이 실제 급여명세서와 다르면 <strong>고용보험 가입 여부</strong>에서 ‘자동 판정·가입·미가입’을 직접 고릅니다.</li>
         <li>왼쪽 카드가 3.3% 원천징수 기준, 오른쪽 카드가 4대보험 가입 기준 실수령액입니다. 아래 표에서 공제 내역과 차액을 확인하고 <strong>결과 복사</strong>로 저장하세요.</li>
       </ol>
 
@@ -442,6 +453,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <p class="formula">4대보험료(2026년) = 국민연금 4.75% + 건강보험 3.595% + 장기요양(건강보험료의 13.14%) + 고용보험 0.9%</p>
       <p class="formula">4대보험료(2027년) = 국민연금 5.0% + 건강보험 3.595% + 장기요양(건강보험료의 13.90%) + 고용보험 1.0%</p>
       <p>위 요율은 근로자 부담분입니다. 2026년과 2027년 요율은 2026년 12월 31일까지 공포·고시된 법령을 기준으로 반영했습니다. 국민연금은 급여가 아니라 기준소득월액(2026년 7월~2027년 6월 <strong>41만~659만 원</strong>, 2027년 7월분부터의 상·하한은 2027년 3월까지 고시 예정)에 곱하고, 건강보험료와 고용보험료는 원 단위에서 절사합니다. 장기요양보험료는 급여가 아니라 이미 계산된 건강보험료의 비율(13.14% 또는 13.90%)입니다. 산재보험은 전액 사업주 부담이라 급여에서 빠지지 않습니다.</p>
+      <p><strong>고용보험 가입 여부</strong>: 2026년은 월 60시간 이상(또는 주 15시간 이상) 근로면 가입되고, 2027년 1월 1일부터는 월 보수 80만 원 이상이면 가입됩니다(고용보험법 시행령, 대통령령 제37052호). 다만 월 보수 80만 원(2026년 월 60시간) 미만이어도 ① 같은 사업장에서 3개월 이상 계속하여 근로하면 가입 대상이고, ② 일용근로자도 가입되며, ③ 2027년부터는 둘 이상 사업의 보수를 합산해 80만 원 이상이면 본인 신청으로 가입할 수 있습니다(고용보험법 제10조 제2항). 이 계산기는 월 세전 급여(주휴수당 포함)를 보수로 보고 자동으로 가입 여부를 정하며, <strong>고용보험 가입 여부</strong>에서 ‘가입’ 또는 ‘미가입’을 직접 고를 수 있습니다.</p>
       <div class="table-wrap">
       <table>
         <thead><tr><th>항목</th><th>2026년</th><th>2027년</th><th>근거</th></tr></thead>
@@ -453,14 +465,14 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
           <tr><td>고용보험 실업급여 (근로자 · 사업주)</td><td>0.9% · 0.9% (1.8%)</td><td>1.0% · 1.0% (2.0%)</td><td>보험료징수법 시행령 제12조(대통령령 제37053호)</td></tr>
           <tr><td>고용안정·직업능력개발</td><td>0.25~0.85%</td><td>0.25~0.85%</td><td>사업장 규모별, 전액 사업주</td></tr>
           <tr><td>산재보험</td><td>업종별</td><td>업종별</td><td>전액 사업주</td></tr>
-          <tr><td>고용보험 가입 기준</td><td>월 60시간 이상 근로</td><td>월 보수 80만 원 이상</td><td>고용보험법 시행령(대통령령 제37052호)</td></tr>
+          <tr><td>고용보험 가입 기준</td><td>월 60시간 이상 근로</td><td>월 보수 80만 원 이상</td><td>고용보험법 시행령(대통령령 제37052호) · 고용보험법 제10조 제2항(3개월 이상 계속근로·일용근로자·보수합산 예외)</td></tr>
         </tbody>
       </table>
       </div>
       <p>예를 들어 월급 300만 원이면 2026년에는 국민연금 142,500원, 건강보험 107,850원, 장기요양 14,171원, 고용보험 27,000원으로 4대보험만 291,521원이 공제됩니다. 2027년에는 국민연금 150,000원, 건강보험 107,850원, 장기요양 14,991원, 고용보험 30,000원으로 302,841원이 됩니다. 월급별 공제액 표와 급여명세서에 반드시 적혀야 하는 항목은 <a href="guides/payslip-four-insurances-2026.html">2026·2027년 4대보험 요율과 급여명세서 보는 법</a>에서 확인하세요.</p>
       <p style="font-size:13px">공식 확인처: <a href="https://www.minimumwage.go.kr/customer/news/view.do?bultnId=4774" target="_blank" rel="noopener">최저임금위원회 — 2027년 적용 최저임금 고시</a> · <a href="https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380402&mid=a10505000000" target="_blank" rel="noopener">보건복지부 — 2027년 건강보험료율 7.19% 동결</a> · <a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&lsId=002249" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 시행령</a> · <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> · <a href="https://hometax.go.kr/" target="_blank" rel="noopener">홈택스(종합소득세 신고)</a>. 이 계산기의 4대보험료·소득세는 참고용 추정치이며, 실제 금액은 사업장 정산·비과세·부양가족·원천징수 비율에 따라 달라집니다.</p>
-      <p class="formula">월 환산 = 시급 × (주 근무시간 + 주휴시간) × 4.345 &nbsp;·&nbsp; 연봉 ÷ 12</p>
-      <p>1개월 평균 주 수는 365÷7÷12 = 4.345주입니다. 주 40시간 근무에 주휴 8시간을 더하면 48×4.345 ≒ 209시간이 되어 2026년 최저임금 월 환산액 2,156,880원(10,320원 × 209시간)과 같아집니다. 2027년 최저임금 10,700원 기준 월 환산액은 2,236,300원입니다. 주휴시간은 (주 근무시간÷40)×8이며, 주 40시간 이상이면 8시간입니다.</p>
+      <p class="formula">월 환산시간 = 반올림((주 근무시간 + 주휴시간) × 4.345) &nbsp;·&nbsp; 월 급여 = 월 환산시간 × 시급 &nbsp;·&nbsp; 연봉 ÷ 12</p>
+      <p>1개월 평균 주 수는 365÷7÷12 = 4.345주입니다. 이 계산기는 (주 근무시간 + 주휴시간) × 4.345의 소수점을 반올림한 정수 시간을 월 환산시간으로 쓰고, 그 정수 시간에 시급을 곱합니다. 주 40시간 근무에 주휴 8시간을 더하면 48×4.345 = 208.56 → 209시간이 되어 2026년 최저임금 월 환산액 2,156,880원(10,320원 × 209시간)과 같아집니다. 2027년 최저임금 10,700원 기준 월 환산액은 2,236,300원입니다. 예를 들어 주 14시간(주휴 없음)이면 14 × 4.345 = 60.83 → 61시간, 2027년 최저임금 기준 61 × 10,700원 = 652,700원입니다. 주휴시간은 (주 근무시간÷40)×8이며, 주 40시간 이상이면 8시간입니다.</p>
       <p><strong>소득세 추정</strong>은 연봉으로 환산해 근로소득공제, 기본공제(1인 150만 원×부양가족 수), 국민연금 보험료 공제, 간이세액표가 반영하는 특별소득공제 상당액(총급여 3,000만 원 이하 310만 원+4%, 초과분 5% 등), 기본세율, 근로소득세액공제를 차례로 적용하고 지방소득세 10%를 더한 뒤 12로 나눈 값입니다. 2026년 근로소득 간이세액표와 비교하면 월 200만~600만 원 구간에서 대략 0~20% 차이가 나고, 소득이 낮을수록 오차가 커집니다. 실제 원천징수는 비과세 식대·차량수당, 자녀 공제, 원천징수 비율(80·100·120%)에 따라 달라지므로 참고용으로만 보세요.</p>
 
       <h2>자주 묻는 질문</h2>
@@ -492,7 +504,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
       <details class="faq">
         <summary>시급을 월급으로 바꿀 때 주휴수당은 어떻게 반영되나요?</summary>
-        <div class="a"><p>시급 기준을 고르면 하루 근무시간과 주 근무일수를 입력하게 되고, 1개월 평균 4.345주를 곱해 월 소득을 구합니다. 주 15시간 이상이면서 주휴수당을 받는 조건이면 '주휴수당 포함'을 체크하세요. 주휴시간 (주 근무시간÷40)×8시간이 월 소득에 더해집니다.</p></div>
+        <div class="a"><p>시급 기준을 고르면 하루 근무시간과 주 근무일수를 입력하게 되고, (주 근무시간 + 주휴시간) × 4.345를 반올림한 월 환산시간에 시급을 곱해 월 소득을 구합니다. 주 15시간 이상이면서 주휴수당을 받는 조건이면 '주휴수당 포함'을 체크하세요. 주휴시간 (주 근무시간÷40)×8시간이 월 소득에 더해집니다.</p></div>
       </details>
 
       <details class="faq">
@@ -509,7 +521,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <h3>① 프리랜서 강사 — 월 지급액 250만 원</h3>
       <p>3.3% 원천징수는 2,500,000 × 3.3% = 82,500원, 실수령액은 <strong>2,417,500원</strong>입니다. 같은 금액을 4대보험 근로자로 받으면 국민연금 118,750원, 건강보험 89,875원, 장기요양 11,809원, 고용보험 22,500원으로 4대보험만 약 24.3만 원이 빠지고, 여기에 소득세가 더해집니다. 당장 받는 돈은 3.3%가 많지만, 다음 해 5월 종합소득세 신고에서 정산이 이뤄집니다.</p>
       <h3>② 알바 — 시급 12,000원, 주 3일·하루 5시간(주 15시간)</h3>
-      <p>주휴시간은 (15 ÷ 40) × 8 = 3시간이라 주휴수당은 36,000원, 주급은 180,000 + 36,000 = 216,000원입니다. 월 환산 시간은 (15+3) × 4.345 = 78.21시간이므로 월 세전 급여는 약 938,520원입니다. 3.3% 공제 시 약 30,971원이 빠져 <strong>907,549원</strong>, 4대보험(2026년 약 9.7%, 2027년 약 10.1%) 공제 시 약 91,197원(2026년)이 빠집니다. 주 15시간 이상이면 주휴수당 대상이며, 이는 4대보험 가입 여부와 별개입니다.</p>
+      <p>주휴시간은 (15 ÷ 40) × 8 = 3시간이라 주휴수당은 36,000원, 주급은 180,000 + 36,000 = 216,000원입니다. 월 환산시간은 (15+3) × 4.345 = 78.21시간의 소수점을 반올림한 78시간이므로 월 세전 급여는 78 × 12,000원 = 936,000원입니다. 3.3% 공제 시 30,888원이 빠져 <strong>905,112원</strong>, 4대보험(2026년 국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%) 공제 시 44,460 + 33,649 + 4,421 + 8,424 = 90,954원이 빠집니다. 주 15시간 이상이면 주휴수당 대상이며, 이는 4대보험 가입 여부와 별개입니다.</p>
       <h3>③ 직장인 — 연봉 4,000만 원(월 3,333,333원)</h3>
       <p>2026년 4대보험 근로자 부담은 국민연금 158,333원, 건강보험 119,833원, 장기요양 15,746원, 고용보험 29,999원으로 합계 약 <strong>323,911원</strong>이고, 2027년 요율(5.0%·13.90%·1.0%)을 적용하면 약 336,472원입니다. 여기에 근로소득 간이세액표에 따른 소득세·지방소득세가 부양가족 수와 비과세 식대에 따라 달라집니다. 이 계산기는 그 추정치를 반영해 실수령액을 보여 줍니다.</p>
 
@@ -671,19 +683,21 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       var d = Math.min(7, Math.max(0, num($('in-days').value)));
       var week = h * d;
       var holiday = ($('chk-holiday').checked && week >= 15) ? Math.min(week, 40) / 40 * 8 : 0;
-      return { monthly: safeMonthly(amount * (week + holiday) * WEEKS), weekHours: week, holidayHours: holiday };
+      /* 월 환산시간은 (주 근무시간 + 주휴시간) × 4.345를 반올림한 정수 시간 (예: 14시간 → 60.83 → 61시간) */
+      var monthHours = Math.round((week + holiday) * WEEKS);
+      return { monthly: safeMonthly(amount * monthHours), weekHours: week, holidayHours: holiday, monthHours: monthHours };
     }
     if (mode === 'daily') {
       var md = Math.min(31, Math.max(0, num($('in-monthdays').value)));
-      return { monthly: safeMonthly(amount * md), weekHours: null, holidayHours: 0 };
+      return { monthly: safeMonthly(amount * md), weekHours: null, holidayHours: 0, monthHours: null };
     }
     if (mode === 'yearly') {
-      return { monthly: safeMonthly(amount / 12), weekHours: null, holidayHours: 0 };
+      return { monthly: safeMonthly(amount / 12), weekHours: null, holidayHours: 0, monthHours: null };
     }
-    return { monthly: safeMonthly(amount), weekHours: null, holidayHours: 0 };
+    return { monthly: safeMonthly(amount), weekHours: null, holidayHours: 0, monthHours: null };
   }
 
-  function insurance(gross, R) {
+  function insurance(gross, R, empEligible) {
     if (!(gross > 0)) return { pension: 0, health: 0, ltc: 0, emp: 0, total: 0 };
     var pensionBase = Math.floor(gross / 1000) * 1000;
     if (pensionBase < PENSION_MIN) pensionBase = PENSION_MIN;
@@ -692,7 +706,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     var pension = Math.floor(pensionBase * R.pension + 1e-6);
     var health = Math.floor(gross * R.health + 1e-6);
     var ltc = Math.floor(health * R.ltc + 1e-6);
-    var emp = Math.floor(gross * R.employment + 1e-6);
+    var emp = empEligible ? Math.floor(gross * R.employment + 1e-6) : 0;
     return { pension: pension, health: health, ltc: ltc, emp: emp, total: pension + health + ltc + emp };
   }
 
@@ -752,11 +766,27 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     var g = grossMonthly();
     var gross = g.monthly;
     var dependents = Math.max(1, Math.min(10, Math.round(num($('in-dependents').value)) || 1));
+    var mode = document.querySelector('input[name="basis"]:checked').value;
+    var empModeEl = document.querySelector('input[name="emp"]:checked');
+    var empMode = empModeEl ? empModeEl.value : 'auto';
+
+    /* 고용보험 가입 여부: 2026년 주 15시간(월 60시간) 기준, 2027년 월 보수 80만 원 기준 자동 판정 + 사용자 선택 */
+    var empAutoEligible;
+    if (R.year >= 2027) empAutoEligible = gross >= 800000;
+    else if (mode === 'hourly' && g.weekHours !== null) empAutoEligible = g.weekHours >= 15;
+    else empAutoEligible = gross >= 300000;
+    var empEligible = gross > 0 && (empMode === 'yes' ? true : (empMode === 'no' ? false : empAutoEligible));
+    var empHintEl = $('emp-hint');
+    if (empHintEl) {
+      empHintEl.textContent = R.year >= 2027
+        ? '자동 판정: 2027년은 월 보수(세전 급여) 80만 원 이상이면 가입, 80만 원 미만이면 미가입으로 계산합니다. 같은 사업장에서 3개월 이상 계속근로·일용근로자·둘 이상 사업 보수 합산 신청은 80만 원 미만이어도 가입될 수 있어 직접 바꿀 수 있습니다.'
+        : '자동 판정: 2026년은 주 15시간 이상(월 60시간 이상)이면 가입, 미만이면 미가입으로 계산합니다. 같은 사업장에서 3개월 이상 계속근로·일용근로자는 15시간 미만이어도 가입될 수 있어 직접 바꿀 수 있습니다.';
+    }
 
     var freeDeduct = Math.round(gross * 0.033);
     var freeNet = gross - freeDeduct;
 
-    var ins = insurance(gross, R);
+    var ins = insurance(gross, R, empEligible);
     var tax = incomeTaxMonthly(gross, dependents, ins.pension);
     var insNet = gross - ins.total - tax.monthly;
 
@@ -777,9 +807,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     $('r-diff').parentNode.classList.toggle('good', freeNet >= insNet);
 
     if (g.weekHours !== null) {
-      var monthHours = (g.weekHours + g.holidayHours) * WEEKS;
       $('r-hours-row').hidden = false;
-      $('r-hours').textContent = Math.round(monthHours) + '시간 (월 평균)';
+      $('r-hours').textContent = g.monthHours + '시간 (월 평균 · 반올림)';
     } else {
       $('r-hours-row').hidden = true;
     }
@@ -790,7 +819,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       [R.labels[0], ins.pension],
       [R.labels[1], ins.health],
       [R.labels[2], ins.ltc],
-      [R.labels[3], ins.emp],
+      [R.labels[3] + (empEligible ? '' : ' (미가입)'), ins.emp],
       ['소득세 + 지방소득세 (추정)', tax.monthly]
     ].forEach(function (pair) {
       var li = document.createElement('li');
@@ -803,25 +832,30 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     });
 
     var warns = [];
-    var mode = document.querySelector('input[name="basis"]:checked').value;
     var amount = num($('in-amount').value);
     if (mode === 'hourly' && amount > 0 && amount < R.minWage) {
       warns.push('시급이 ' + R.year + '년 최저임금 ' + fmt(R.minWage) + '원보다 낮습니다. 최저임금 미만 지급은 법 위반이 될 수 있습니다.');
     }
     if (mode === 'hourly' && g.weekHours !== null && g.weekHours > 0 && g.weekHours < 15) {
       if (R.year >= 2027) {
-        warns.push('주 15시간 미만이면 주휴수당이 없습니다. 2027년부터 고용보험은 월 보수 80만 원 이상이면 가입되고, 국민연금·건강보험은 월 60시간 미만이면 제외될 수 있습니다.');
+        warns.push('주 15시간 미만이면 주휴수당이 없습니다. 2027년 고용보험은 월 보수 80만 원 이상이면 가입되고, 80만 원 미만이면 자동으로 제외됩니다(같은 사업장 3개월 이상 계속근로·일용근로자는 가입될 수 있음). 국민연금·건강보험은 월 60시간 미만이면 제외될 수 있습니다.');
       } else {
-        warns.push('주 15시간 미만이면 주휴수당이 없고, 4대보험 가입 대상에서 제외될 수 있습니다.');
+        warns.push('주 15시간 미만이면 주휴수당이 없습니다. 2026년에는 주 15시간 미만(월 60시간 미만)이면 고용보험을 자동으로 제외합니다(같은 사업장 3개월 이상 계속근로·일용근로자는 가입될 수 있음).');
       }
     }
     if (gross > 0 && gross < PENSION_MIN) {
       warns.push('월 급여가 41만 원 미만이면 국민연금 기준소득월액 하한이 적용되어 실제 공제가 더 클 수 있습니다.');
     }
-    if (R.year >= 2027 && mode !== 'hourly' && gross > 0 && gross < 800000) {
-      warns.push('2027년 고용보험은 월 보수 80만 원 이상이어야 가입됩니다(현재 계산은 월 80만 원 미만).');
-    } else if (R.year < 2027 && gross > 0 && gross < 300000) {
-      warns.push('월 급여가 30만 원 미만이면 4대보험 가입 대상이 아닌 초단시간 근로일 수 있습니다. 계약 형태를 확인하세요.');
+    if (R.year >= 2027 && gross > 0 && gross < 800000 && empMode === 'auto' && !(mode === 'hourly' && g.weekHours !== null && g.weekHours > 0 && g.weekHours < 15)) {
+      warns.push('2027년 기준 월 보수(세전 급여)가 80만 원 미만이라 고용보험을 자동으로 제외했습니다. 같은 사업장에서 3개월 이상 계속근로·일용근로자이거나 둘 이상 사업의 보수를 합산해 80만 원 이상이면 가입 대상입니다. 실제 가입 여부에 따라 고용보험 가입 여부를 바꿔 보세요.');
+    } else if (R.year < 2027 && mode !== 'hourly' && gross > 0 && gross < 300000 && empMode === 'auto') {
+      warns.push('월 급여가 30만 원 미만이면 초단시간 근로로 고용보험 가입 대상이 아닐 수 있어 고용보험을 자동으로 제외했습니다. 3개월 이상 계속근로·일용근로자이면 가입될 수 있습니다.');
+    }
+    if (empMode === 'yes' && gross > 0 && !empAutoEligible) {
+      warns.push('고용보험을 직접 "가입"으로 선택해 ' + R.labels[3] + '를 공제했습니다.');
+    }
+    if (empMode === 'no' && gross > 0) {
+      warns.push('고용보험을 직접 "미가입"으로 선택해 공제에서 제외했습니다.');
     }
     if (gross >= PENSION_MAX) {
       warns.push('국민연금은 기준소득월액 상한 659만 원까지만 부과되어, 고소득 구간에서는 공제 비율이 낮아집니다.');
@@ -835,7 +869,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     });
     warnEl.hidden = warns.length === 0;
 
-    last = { year: R.year, minWage: R.minWage, gross: gross, freeNet: freeNet, freeDeduct: freeDeduct, ins: ins, tax: tax, insNet: insNet, mode: mode, weekHours: g.weekHours, holidayHours: g.holidayHours };
+    last = { year: R.year, minWage: R.minWage, gross: gross, freeNet: freeNet, freeDeduct: freeDeduct, ins: ins, tax: tax, insNet: insNet, mode: mode, weekHours: g.weekHours, holidayHours: g.holidayHours, empEligible: empEligible };
   }
 
   /* ---------- 이벤트 ---------- */
@@ -866,6 +900,9 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     $(id).addEventListener('input', render);
     $(id).addEventListener('change', render);
   });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="emp"]'), function (r) {
+    r.addEventListener('change', render);
+  });
   $('in-amount').addEventListener('blur', function () {
     var v = num(this.value);
     this.value = v ? fmt(v) : '';
@@ -880,7 +917,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       '월 세전 급여: ' + won(last.gross) + ' (연 ' + won(last.gross * 12) + ')',
       '프리랜서 3.3% 공제: ' + won(last.freeDeduct) + ' → 월 실수령 ' + won(last.freeNet),
       '4대보험료 공제: ' + won(last.ins.total) + ' → 보험료만 반영 시 ' + won(last.gross - last.ins.total),
-      '  국민연금 ' + won(last.ins.pension) + ' / 건강보험 ' + won(last.ins.health) + ' / 장기요양 ' + won(last.ins.ltc) + ' / 고용보험 ' + won(last.ins.emp),
+      '  국민연금 ' + won(last.ins.pension) + ' / 건강보험 ' + won(last.ins.health) + ' / 장기요양 ' + won(last.ins.ltc) + ' / 고용보험 ' + won(last.ins.emp) + (last.empEligible ? ' (가입)' : ' (미가입)'),
       '소득세+지방소득세(추정): ' + won(last.tax.monthly),
       '4대보험 + 소득세 반영 월 실수령(추정): ' + won(last.insNet),
       '월 차액(3.3% − 4대보험): ' + won(last.freeNet - last.insNet),
