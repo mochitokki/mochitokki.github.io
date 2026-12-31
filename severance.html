@@ -5,7 +5,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4700665288842337" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>퇴직금·실업급여 계산기 (2026년 기준, 1일 상한 68,100원) | 툴모아</title>
-<meta name="description" content="입사일·퇴사일·최근 3개월 급여로 예상 퇴직금을, 나이·고용보험 가입기간·월 평균급여로 2026년 실업급여(구직급여) 1일 상한 68,100원·하한 66,048원과 소정급여일수 120~270일, 총 수령액을 계산합니다. 무료·회원가입 없음.">
+<meta name="description" content="입사일·퇴사일·최근 3개월 급여로 예상 퇴직금을, 나이·고용보험 가입기간·월 평균급여로 실업급여(구직급여)를 계산합니다. 2026년 이직(상한 68,100원·하한 66,048원)과 2027년 이직(상한 70,568원·하한 68,480원) 기준을 골라 계산합니다.">
 <meta name="keywords" content="퇴직금 계산기, 퇴직금 계산, 평균임금, 실업급여 계산기, 구직급여, 실업급여 2026, 소정급여일수, 1일 구직급여, 고용보험, 퇴직금 1년 미만, 근속기간">
 <meta name="author" content="툴모아">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,11 +16,11 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="툴모아">
 <meta property="og:title" content="퇴직금·실업급여 계산기 (2026년 기준) | 툴모아">
-<meta property="og:description" content="퇴직금과 2026년 실업급여를 한 페이지에서 계산. 1일 상한 68,100원·하한 66,048원, 소정급여일수 120~270일 반영.">
+<meta property="og:description" content="퇴직금과 실업급여를 한 페이지에서 계산. 2026년 상한 68,100원·하한 66,048원, 2027년 상한 70,568원·하한 68,480원, 소정급여일수 120~270일 반영.">
 <meta property="og:url" content="https://mochitokki.github.io/severance.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="퇴직금·실업급여 계산기 | 툴모아">
-<meta name="twitter:description" content="퇴직금과 실업급여를 2026년 기준으로 간편하게 계산.">
+<meta name="twitter:description" content="퇴직금과 실업급여를 2026·2027년 기준으로 간편하게 계산.">
 
 <script type="application/ld+json">
 
@@ -112,6 +112,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "2026년 1월 1일 이후 이직자 기준 1일 상한액은 68,100원, 하한액은 8시간 기준 66,048원입니다. 하한액은 2026년 최저임금 10,320원의 80%에 1일 소정근로시간을 곱한 금액이고, 상한액은 급여기초임금일액 상한 113,500원의 60%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 실업급여 상한액과 하한액은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일 이후 이직자 기준 1일 상한액은 70,568원, 하한액은 8시간 기준 68,480원입니다. 하한액은 2027년 최저임금 10,700원의 80%에 1일 소정근로시간을 곱한 금액이고, 상한액은 기초일액 상한(최저임금 × 8시간 × 1.374)의 60%로 계산한 70,568원(원 미만 절사)입니다. 2026년 12월 31일까지 이직했다면 상한 68,100원·하한 66,048원이 적용됩니다."
           }
         },
         {
@@ -313,11 +321,11 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   <div class="wrap">
     <section class="hero">
       <h1>퇴직금 · 실업급여 계산기</h1>
-      <p class="lead">퇴직금은 입사일·퇴사일과 최근 3개월 급여로, 실업급여는 나이·고용보험 가입기간·월 평균급여로 계산합니다. 2026년 1월 1일 이후 이직자 기준 1일 상한 68,100원, 하한 66,048원을 적용합니다.</p>
+      <p class="lead">퇴직금은 입사일·퇴사일과 최근 3개월 급여로, 실업급여는 나이·고용보험 가입기간·월 평균급여로 계산합니다. 이직일 기준으로 2026년(1일 상한 68,100원·하한 66,048원)과 2027년(상한 70,568원·하한 68,480원)을 골라 계산합니다.</p>
       <ul class="chips">
         <li>퇴직금 평균임금</li>
         <li>소정급여일수 120~270일</li>
-        <li>2026년 상·하한</li>
+        <li>2026·2027년 상·하한</li>
       </ul>
     </section>
 
@@ -414,7 +422,16 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     <section class="panel" id="panel-unemp" role="tabpanel" aria-labelledby="tab-unemp" tabindex="0">
       <div class="panel-head">
         <h2>실업급여(구직급여) 계산기</h2>
-        <p>2026년 1월 1일 이후 이직자 기준입니다. 퇴직 전 평균임금의 60%에 상·하한을 적용합니다.</p>
+        <p>이직일 기준으로 2026년·2027년 상·하한을 골라 계산합니다. 퇴직 전 평균임금의 60%에 상·하한을 적용합니다.</p>
+      </div>
+
+      <div class="field">
+        <label id="uyear-label">적용 연도 (이직일 기준)</label>
+        <div class="radios" role="radiogroup" aria-labelledby="uyear-label">
+          <label class="radio"><input type="radio" name="uyear" value="2026" checked> 2026년 이직 (하한 66,048원 · 상한 68,100원)</label>
+          <label class="radio"><input type="radio" name="uyear" value="2027"> 2027년 이직 (하한 68,480원 · 상한 70,568원)</label>
+        </div>
+        <p class="hint">금액은 신청일이 아니라 <strong>이직일</strong> 당시의 최저임금으로 정해집니다(고용보험법 제45조 제4항). 하한액은 1일 소정근로시간에 비례합니다.</p>
       </div>
 
       <div class="form">
@@ -476,8 +493,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <div class="rows">
         <div class="row"><span>1일 평균임금 (월급 ÷ 30)</span><b id="unemp-avg">0원</b></div>
         <div class="row"><span>평균임금의 60%</span><b id="unemp-60">0원</b></div>
-        <div class="row"><span>2026년 1일 하한액</span><b id="unemp-floor">66,048원</b></div>
-        <div class="row"><span>2026년 1일 상한액</span><b id="unemp-cap">68,100원</b></div>
+        <div class="row"><span id="unemp-floor-label">2026년 1일 하한액</span><b id="unemp-floor">66,048원</b></div>
+        <div class="row"><span id="unemp-cap-label">2026년 1일 상한액</span><b id="unemp-cap">68,100원</b></div>
         <div class="row divider"><span>1일 구직급여액</span><b id="unemp-daily">0원</b></div>
         <div class="row"><span>적용 구간</span><b id="unemp-band">-</b></div>
         <div class="row"><span>소정급여일수</span><b id="unemp-days">0일</b></div>
@@ -529,8 +546,22 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       </div>
       <p>재직일수 ÷ 365가 1년 단위로 딱 떨어지면 퇴직금은 ‘1일 평균임금 × 30 × 근속연수’와 같아집니다. 실제 재직일수에 윤년(366일)이 포함되면 계산 결과가 조금 달라지므로, 정확한 금액은 위 계산기에 입사일·퇴사일을 넣어 확인하세요.</p>
 
-      <p class="formula">1일 구직급여 = min( max( 평균임금 × 60%, 하한액 ), 상한액 )</p>
-      <p>2026년 1월 1일 이후 이직자는 <strong>상한 68,100원</strong>(기초일액 113,500원 × 60%), <strong>하한 66,048원</strong>(최저임금 10,320원 × 80% × 8시간)이 적용됩니다. 2025년 이직자는 종전 상한 66,000원·하한 64,192원이 적용되므로 금액이 다를 수 있습니다.</p>
+      <p class="formula">1일 구직급여 = min( max( 평균임금 × 60%, 하한액 ), 상한액 ) &nbsp;·&nbsp; 상한이 하한보다 낮으면 하한액을 지급(고용보험법 제46조 제2항)</p>
+      <p>금액은 신청일이 아니라 <strong>이직일</strong> 당시 적용되던 최저임금으로 정해집니다(고용보험법 제45조 제4항). 2026년 1월 1일 이후 12월 31일까지 이직자는 <strong>상한 68,100원</strong>(기초일액 상한 113,500원 × 60%), <strong>하한 66,048원</strong>(최저임금 10,320원 × 80% × 8시간)이 적용됩니다.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>구분</th><th>2026년 이직</th><th>2027년 이직</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>최저임금 (시간급)</td><td>10,320원</td><td>10,700원</td><td>고용노동부고시 제2025-47호 · 제2026-60호</td></tr>
+          <tr><td>1일 하한액 (8시간)</td><td>66,048원</td><td>68,480원</td><td>최저임금 × 80% × 1일 소정근로시간 (고용보험법 제45조 제4항·제46조 제1항 제2호)</td></tr>
+          <tr><td>기초일액 상한</td><td>113,500원</td><td>117,614원 (10,700 × 8 × 1.374)</td><td>고용보험법 시행령 제68조 제1항</td></tr>
+          <tr><td>1일 상한액 (8시간)</td><td>68,100원</td><td>70,568원</td><td>기초일액 상한 × 60% (대통령령 제37052호, 2026.12.31. 공포, 2027.1.1. 시행)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>2027년 1월 1일 이후 이직자는 최저임금 10,700원을 기준으로 <strong>하한 68,480원</strong>(10,700원 × 80% × 8시간)과 <strong>상한 70,568원</strong>(10,700원 × 8시간 × 1.374 × 60%, 원 미만 절사)이 적용됩니다. 상한액도 최저임금에 연동되도록 고용보험법 시행령 제68조가 개정되어(대통령령 제37052호), 2027년에는 상·하한 차이가 하루 2,088원입니다. 2025년 이직자는 종전 상한 66,000원·하한 64,192원이 적용되므로 본인이 이직한 날짜의 기준을 확인하세요.</p>
+      <p>퇴직금은 연도별 요율이 따로 없고 <strong>근로자퇴직급여 보장법 제8조</strong>(1일 평균임금 × 30일 × 계속근로기간 ÷ 365, 계속근로기간 1년 이상·4주 평균 주 소정근로시간 15시간 이상)에 따라 계산합니다. 평균임금은 근로기준법 제2조·시행령 제2조의 정의를 따릅니다.</p>
+      <p style="font-size:13px">공식 확인처: <a href="https://www.minimumwage.go.kr/customer/news/view.do?bultnId=4774" target="_blank" rel="noopener">최저임금위원회 — 2027년 적용 최저임금 고시</a> · <a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&lsId=002249" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 시행령(제68조)</a> · <a href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24 — 실업급여 안내</a> · <a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부</a>(상담 1350). 이 계산기는 참고용 추정치이며, 실제 지급액은 이직확인서의 임금·소정근로시간과 수급자격 심사에 따라 달라집니다.</p>
       <p>소정급여일수는 퇴직 당시 나이와 고용보험 피보험기간으로 정해집니다.</p>
       <ul>
         <li><strong>50세 미만</strong>: 1년 미만 120일 · 1~3년 150일 · 3~5년 180일 · 5~10년 210일 · 10년 이상 240일</li>
@@ -567,7 +598,12 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
       <details class="faq">
         <summary>2026년 실업급여 상한액과 하한액은 얼마인가요?</summary>
-        <div class="a"><p>2026년 1월 1일 이후 이직자 기준 1일 상한액은 68,100원, 하한액은 8시간 기준 66,048원입니다. 하한액은 2026년 최저임금 10,320원의 80%에 1일 소정근로시간을 곱한 금액이고, 상한액은 급여기초임금일액 상한 113,500원의 60%입니다.</p></div>
+        <div class="a"><p>2026년 1월 1일 이후 12월 31일까지 이직자 기준 1일 상한액은 68,100원, 하한액은 8시간 기준 66,048원입니다. 하한액은 2026년 최저임금 10,320원의 80%에 1일 소정근로시간을 곱한 금액이고, 상한액은 급여기초임금일액 상한 113,500원의 60%입니다.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>2027년 실업급여 상한액과 하한액은 얼마인가요?</summary>
+        <div class="a"><p>2027년 1월 1일 이후 이직자 기준 1일 상한액은 70,568원, 하한액은 8시간 기준 68,480원입니다. 하한액은 2027년 최저임금 10,700원(고용노동부고시 제2026-60호)의 80%에 1일 소정근로시간을 곱한 금액이고, 상한액은 기초일액 상한을 최저임금 × 8시간 × 1.374로 바꾼 고용보험법 시행령(대통령령 제37052호)에 따라 10,700원 × 8시간 × 1.374 × 60%로 계산한 70,568원(원 미만 절사)입니다. 2026년 12월 31일까지 이직했다면 종전 금액(상한 68,100원·하한 66,048원)이 적용됩니다.</p></div>
       </details>
 
       <details class="faq">
@@ -586,7 +622,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <h3>② 실업급여 — 30세, 고용보험 5년, 월 평균급여 300만 원</h3>
       <p>1일 평균임금 100,000원의 60%는 60,000원이지만 하한액 66,048원보다 적으므로 하한액을 받습니다. 50세 미만·5~10년 가입의 소정급여일수 210일을 곱하면 총 <strong>13,870,080원</strong>입니다.</p>
       <h3>③ 실업급여 — 52세, 고용보험 12년, 월 평균급여 500만 원</h3>
-      <p>60%가 약 100,000원으로 상한액을 넘으므로 상한액 68,100원을 받습니다. 50세 이상·10년 이상 가입은 270일이므로 총 <strong>18,387,000원</strong>입니다. 2026년에는 상·하한 차이가 하루 2,052원뿐이라 월급보다 받는 일수가 총액을 좌우합니다.</p>
+      <p>60%가 약 100,000원으로 상한액을 넘으므로 2026년 이직 기준 상한액 68,100원을 받습니다. 50세 이상·10년 이상 가입은 270일이므로 총 <strong>18,387,000원</strong>입니다. 2026년에는 상·하한 차이가 하루 2,052원뿐이라 월급보다 받는 일수가 총액을 좌우합니다. 2027년 이직 기준이면 같은 조건에서 상한액 70,568원 × 270일 = 19,053,360원입니다.</p>
 
       <h2>퇴사 전에 챙기면 좋은 것</h2>
       <ul>
@@ -615,7 +651,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
       <h2>개인정보 처리 안내</h2>
       <p>모든 계산은 브라우저 안에서만 실행되며, 입력한 날짜와 급여는 서버로 전송되거나 저장되지 않습니다. 새로고침하면 입력값은 사라집니다. 광고가 게재될 경우 Google과 그 파트너가 쿠키를 사용할 수 있습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</p>
-      <p style="font-size:13px;margin-top:24px">최종 업데이트: 2026년 12월 23일 · 계산 기준: 고용보험법 시행령 제68조(기초일액 상한 113,500원), 2026년 최저임금 10,320원, 고용보험법 별표 1</p>
+      <p style="font-size:13px;margin-top:24px">최종 업데이트: 2026년 12월 31일 · 계산 기준: 고용보험법 제45조·제46조·별표 1, 고용보험법 시행령 제68조(2026년 기초일액 상한 113,500원, 2027년 최저임금 × 8시간 × 1.374 — 대통령령 제37052호), 2026년 최저임금 10,320원·2027년 최저임금 10,700원(고용노동부고시 제2025-47호·제2026-60호), 근로자퇴직급여 보장법 제8조. 참고용 추정치입니다.</p>
     </section>
   </div>
 </main>
@@ -656,8 +692,19 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var CAP_2026 = 68100;
-  var MIN_WAGE = 10320;
+  /* 실업급여(구직급여) 1일 상·하한 — 이직일 기준 (2026-12-31 확인)
+     · 2026년 이직: 상한 68,100원(기초일액 상한 113,500원 × 60%), 하한 66,048원(최저임금 10,320원 × 80% × 8시간)
+     · 2027년 이직: 상한 70,568원(최저임금 10,700원 × 8시간 × 1.374 × 60%, 고용보험법 시행령 제68조·대통령령 제37052호),
+       하한 68,480원(최저임금 10,700원 × 80% × 8시간) */
+  var UNEMP_RATES = {
+    2026: { year: 2026, minWage: 10320, cap: 68100, capBase: 113500 },
+    2027: { year: 2027, minWage: 10700, cap: 70568, capBase: 117614 }
+  };
+  function currentUnempYear() {
+    var el = document.querySelector('input[name="uyear"]:checked');
+    return el ? parseInt(el.value, 10) : 2026;
+  }
+  function unempRatesFor(y) { return UNEMP_RATES[y] || UNEMP_RATES[2026]; }
 
   function num(v) {
     var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
@@ -755,9 +802,11 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     var end = parseDate($('in-end').value) || todayUTC();
     $('in-end').value = end.toISOString().slice(0, 10);
 
-    var m1 = num($('in-m1').value), m2 = num($('in-m2').value), m3 = num($('in-m3').value);
-    var bonus = num($('in-bonus').value);
-    var weekHours = num($('in-holiday-incl').value);
+    /* 음수·비정상 입력은 0으로, 지나치게 큰 값은 1조 원/주 168시간에서 자릅니다. */
+    function clampMoney(v) { return Math.max(0, Math.min(1e12, v)); }
+    var m1 = clampMoney(num($('in-m1').value)), m2 = clampMoney(num($('in-m2').value)), m3 = clampMoney(num($('in-m3').value));
+    var bonus = clampMoney(num($('in-bonus').value));
+    var weekHours = Math.max(0, Math.min(168, num($('in-holiday-incl').value)));
 
     var warnEl = $('sev-warn');
     warnEl.innerHTML = '';
@@ -871,25 +920,29 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   }
 
   function renderUnemp() {
-    var age = Math.round(num($('in-age').value));
-    var yrs = Math.max(0, Math.round(num($('in-ins-years').value)));
+    var R = unempRatesFor(currentUnempYear());
+    var age = Math.max(0, Math.min(120, Math.round(num($('in-age').value))));
+    var yrs = Math.min(50, Math.max(0, Math.round(num($('in-ins-years').value))));
     var mos = Math.max(0, Math.min(11, Math.round(num($('in-ins-months').value))));
-    var wage = num($('in-wage').value);
-    var dayHours = num($('in-dayhours').value);
+    var wage = Math.max(0, Math.min(1e12, num($('in-wage').value)));
+    var dayHours = Math.max(1, Math.min(8, Math.round(num($('in-dayhours').value) || 8)));
     var old = $('chk-old').checked || age >= 50;
 
     var months = yrs * 12 + mos;
     var avg = wage / 30;
     var raw = avg * 0.6;
-    var floor = Math.round(MIN_WAGE * 0.8 * dayHours);
-    var daily = Math.round(Math.min(Math.max(raw, floor), CAP_2026));
+    var floor = Math.round(R.minWage * 0.8 * dayHours);
+    /* 60% 금액이 상한을 넘으면 상한, 하한보다 낮으면 하한(고용보험법 제46조 제2항) */
+    var daily = wage > 0 ? Math.max(floor, Math.min(Math.round(raw), R.cap)) : 0;
     var days = benefitDays(months, old);
     var total = daily * days;
 
     $('unemp-avg').textContent = won(avg);
     $('unemp-60').textContent = won(raw);
+    $('unemp-floor-label').textContent = R.year + '년 1일 하한액';
+    $('unemp-cap-label').textContent = R.year + '년 1일 상한액';
     $('unemp-floor').textContent = won(floor) + ' (' + dayHours + '시간 기준)';
-    $('unemp-cap').textContent = won(CAP_2026);
+    $('unemp-cap').textContent = won(R.cap);
     $('unemp-daily').textContent = won(daily);
     $('unemp-days').textContent = days + '일';
     $('unemp-months').textContent = '약 ' + (days / 30).toFixed(1) + '개월';
@@ -897,7 +950,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     $('unemp-sub').textContent = '1일 ' + won(daily) + ' × ' + days + '일';
 
     var band;
-    if (Math.round(raw) >= CAP_2026) band = '상한액 적용';
+    if (wage <= 0) band = '-';
+    else if (Math.round(raw) >= R.cap) band = '상한액 적용';
     else if (Math.round(raw) <= floor) band = '하한액 적용';
     else band = '평균임금의 60% 적용';
     $('unemp-band').textContent = band;
@@ -909,17 +963,21 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     if (months > 0 && months < 12) warns.push('고용보험 가입기간이 1년 미만입니다. 이직 전 18개월 중 피보험기간 180일을 채워야 수급자격이 인정됩니다.');
     if (months === 0) warns.push('고용보험 가입기간을 입력하면 소정급여일수가 정확해집니다.');
     if (old && age < 50) warns.push('50세 미만이지만 50세 이상·장애인 항목이 체크되어 있어 상향된 일수가 적용되었습니다.');
-    if (daily <= floor + 1) warns.push('2026년에는 하한액이 높아 대부분 하한액(66,048원, 8시간)이 적용됩니다. 총액은 받는 일수로 결정됩니다.');
+    if (dayHours === 8 && daily > 0 && daily <= floor + 1) warns.push(R.year + '년에는 1일 상한(' + won(R.cap) + ')과 하한(' + won(floor) + ')의 차이가 ' + won(R.cap - floor) + '뿐이라 대부분 하한액이 적용됩니다. 총액은 받는 일수로 결정됩니다.');
+    if (R.year >= 2027) warns.push('2027년 1월 1일 이후 이직자 기준입니다. 2026년 12월 31일까지 이직했다면 기준 연도를 2026년으로 바꾸세요(하한 66,048원·상한 68,100원).');
     warns.push('실제 수급은 비자발적 이직·수급자격 심사·7일 대기기간에 따라 달라지며, 위 금액은 세전 기준입니다.');
     warns.forEach(function (w) { var s = document.createElement('span'); s.textContent = '· ' + w; warnEl.appendChild(s); });
     warnEl.hidden = warns.length === 0;
 
-    lastUnemp = { avg: avg, raw: raw, daily: daily, days: days, total: total, band: band, old: old, months: months };
+    lastUnemp = { year: R.year, cap: R.cap, floor: floor, avg: avg, raw: raw, daily: daily, days: days, total: total, band: band, old: old, months: months };
   }
 
   ['in-age', 'in-ins-years', 'in-ins-months', 'in-wage', 'in-dayhours', 'chk-old'].forEach(function (id) {
     $(id).addEventListener('input', renderUnemp);
     $(id).addEventListener('change', renderUnemp);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="uyear"]'), function (r) {
+    r.addEventListener('change', renderUnemp);
   });
   $('in-wage').addEventListener('blur', function () {
     var v = num(this.value);
@@ -931,14 +989,21 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     if (!lastUnemp) return;
     copyText([
       '[실업급여 계산 결과]',
+      '적용 연도: ' + lastUnemp.year + '년 이직 기준 (하한 ' + won(lastUnemp.floor) + ' · 상한 ' + won(lastUnemp.cap) + ')',
       '1일 평균임금: ' + won(lastUnemp.avg) + ' (월급÷30)',
       '평균임금의 60%: ' + won(lastUnemp.raw),
       '1일 구직급여액: ' + won(lastUnemp.daily) + ' (' + lastUnemp.band + ')',
       '소정급여일수: ' + lastUnemp.days + '일',
       '예상 총 수령액(세전): ' + won(lastUnemp.total),
-      '— 툴모아 실업급여 계산기 (2026년 1월 1일 이후 이직자 기준)'
+      '— 툴모아 실업급여 계산기 (' + lastUnemp.year + '년 이직자 기준)'
     ].join('\n'));
   });
+
+  /* 기준 연도 기본값: 2027년 1월 1일부터는 2027년 이직 기준을 먼저 보여 줍니다. */
+  (function initUnempYear() {
+    var defaultYear = new Date().getFullYear() >= 2027 ? '2027' : '2026';
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="uyear"]'), function (r) { r.checked = (r.value === defaultYear); });
+  })();
 
   renderSev();
   renderUnemp();
